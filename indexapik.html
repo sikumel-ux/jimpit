@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SEJIWA — Sistem Jimpitan Warga RT 04 Jogja</title>
+  <title>SEJIWA — Sistem Jimpitan Warga</title>
   <meta name="theme-color" content="#05261b" />
   <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -99,12 +99,12 @@
         </svg>
         <div class="relative">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-300/15 text-amber-200 border border-amber-300/40">RT 04 Jogja</span>
-            <span class="text-[10px] font-semibold text-amber-200/85 tracking-wide">Jadwal Ronda</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-300/15 text-amber-200 border border-amber-300/40">RT 04</span>
+            <span class="text-[10px] font-semibold text-amber-200/85 tracking-wide">Petugas Ronda</span>
           </div>
           <h1 class="text-2xl font-extrabold tracking-tight mt-3 text-white">SEJIWA</h1>
           <p class="text-xs font-semibold text-amber-200/95 mt-0.5">Sistem Jimpitan Warga</p>
-          <p class="text-xs text-emerald-100/90 mt-1 leading-relaxed">Masuk sesuai jadwal ronda dan PIN 4 digit.</p>
+          <p class="text-xs text-emerald-100/90 mt-1 leading-relaxed">Silakan login terlebih dahulu</p>
           <div class="mt-3.5 h-px w-full bg-gradient-to-r from-transparent via-amber-300/55 to-transparent"></div>
         </div>
       </div>
@@ -112,7 +112,7 @@
       <div class="bg-white text-slate-900 rounded-t-3xl px-5 pt-6 pb-7 flex-1 shadow-2xl border-t border-amber-300/30 flex flex-col justify-between">
         <form onsubmit="handleLogin(event)" class="space-y-4">
           <div>
-            <label for="loginGroupSelect" class="block text-xs font-bold text-slate-700 mb-1.5">Jadwal Group Ronda</label>
+            <label for="loginGroupSelect" class="block text-xs font-bold text-slate-700 mb-1.5">Group Ronda</label>
             <select id="loginGroupSelect" onchange="clearLoginError()"
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0b4f36]">
               <option value="senin" selected>Senin</option>
@@ -125,7 +125,7 @@
             </select>
           </div>
           <div>
-            <label for="loginPinInput" class="block text-xs font-bold text-slate-700 mb-1.5">PIN Jadwal</label>
+            <label for="loginPinInput" class="block text-xs font-bold text-slate-700 mb-1.5">PIN</label>
             <div class="relative flex items-center">
               <input id="loginPinInput" type="password" inputmode="numeric" maxlength="8" required
                 placeholder="••••" oninput="clearLoginError()"
@@ -135,14 +135,14 @@
                 Lihat
               </button>
             </div>
-            <p id="loginError" class="hidden text-xs font-semibold text-red-600 mt-1.5">PIN tidak sesuai untuk jadwal ini.</p>
+            <p id="loginError" class="hidden text-xs font-semibold text-red-600 mt-1.5">PIN Salah.</p>
           </div>
           <button id="loginSubmitBtn" type="submit"
             class="w-full py-3.5 rounded-xl bg-[#0b4f36] hover:bg-[#062e20] active:scale-[0.99] text-white text-sm font-extrabold shadow-md shadow-[#0b4f36]/20 transition">
-            Masuk Jadwal
+            Masuk
           </button>
           <div class="text-center pt-1">
-            <a href="./sejiwa-admin.html" class="text-[11px] font-semibold text-slate-400 hover:text-[#0b4f36]">Masuk Portal Admin →</a>
+            <a href="./admin/index.html" class="text-[11px] font-semibold text-slate-400 hover:text-[#0b4f36]">Portal Admin</a>
           </div>
         </form>
         <footer class="pt-6 text-center text-[11px] text-slate-400">2027 © Sekawan | Powered by Caffeine</footer>
@@ -172,7 +172,7 @@
               <h1 class="text-sm font-extrabold tracking-wide">SEJIWA</h1>
               <span id="activeGroupBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-300/15 text-amber-200 border border-amber-300/40">Group Senin</span>
             </div>
-            <p id="syncStatusText" class="text-[11px] text-emerald-100/90 mt-0.5 truncate">Sistem Jimpitan Warga • RT 04 Jogja</p>
+            <p id="syncStatusText" class="text-[11px] text-emerald-100/90 mt-0.5 truncate">Sistem Jimpitan Warga • RT 04</p>
           </div>
           <button type="button" onclick="logoutGroup()"
             class="px-3 py-1.5 rounded-xl bg-white/12 hover:bg-white/20 border border-amber-300/35 text-[11px] font-bold text-amber-100 shrink-0 transition">
