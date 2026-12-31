@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEJIWA — Portal Admin RT 04 Jogja</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --surface-soft: #f8faf9;
+      --emerald: #0f4c36;
+      --emerald-dark: #093525;
+      --emerald-soft: #e7f1ed;
+      --brass: #c59b27;
+      --brass-soft: #fdf6e3;
+      --text: #16241e;
+      --muted: #64746d;
+      --border: #e1e8e4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 2px 10px rgba(15, 76, 54, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font: inherit; color: var(--text); }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button:hover { background: var(--surface-soft); }
+    button.primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--emerald-dark); }
+    button.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    button.ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(15, 76, 54, 0.1);
+    }
+
+    /* Kawung Hero Pattern */
+    .kawung-bg {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b3a29 0%, #0f4c36 55%, #166044 100%);
+      color: #fff;
+    }
+    .kawung-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .kawung-content { position: relative; z-index: 1; }
+
+    /* Login View (Headerless Card) */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(15, 76, 54, 0.12);
+      border: 1px solid var(--border);
+    }
+    .login-hero { padding: 24px 22px 26px; }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .pill-gold {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 155, 39, 0.65);
+      background: rgba(197, 155, 39, 0.18);
+      color: #f6e09e;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .hero-label { font-size: 0.8rem; color: rgba(255, 255, 255, 0.85); }
+    .login-hero h1 { margin: 0; font-size: 1.55rem; font-weight: 800; letter-spacing: 0.01em; }
+    .login-hero p { margin: 4px 0 0; font-size: 0.86rem; color: rgba(255, 255, 255, 0.84); }
+    .login-body {
+      background: var(--surface);
+      margin-top: -12px;
+      border-radius: 16px 16px 0 0;
+      position: relative;
+      z-index: 2;
+      padding: 22px;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #2f3e37;
+      margin-bottom: 6px;
+    }
+    .pin-wrap { position: relative; margin-bottom: 8px; }
+    .pin-wrap input { padding-right: 68px; letter-spacing: 0.22em; }
+    .pin-toggle {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 6px 8px;
+    }
+    .err-text { color: var(--danger); font-size: 0.82rem; min-height: 18px; margin-bottom: 8px; }
+    .login-footer {
+      margin-top: 22px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Authenticated Full-Width Layout */
+    #adminApp {
+      min-height: 100vh;
+      width: 100%;
+      padding-bottom: 84px;
+    }
+    .app-header {
+      width: 100%;
+      padding: 16px 16px;
+    }
+    @media (min-width: 768px) {
+      .app-header { padding: 18px 24px; }
+    }
+    .app-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-name { font-size: 1.15rem; font-weight: 800; margin: 0; }
+    .brand-sub { font-size: 0.78rem; color: rgba(255, 255, 255, 0.82); margin: 2px 0 0; }
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+    }
+    .btn-logout:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .app-main {
+      width: 100%;
+      max-width: none;
+      padding: 16px 14px 20px;
+    }
+    @media (min-width: 768px) {
+      .app-main { padding: 20px 24px 24px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--emerald);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-val.danger { color: var(--danger); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+      min-width: 240px;
+    }
+    .toolbar-left input { max-width: 280px; }
+    .toolbar-left select { width: auto; min-width: 150px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.row-heavy td { background: var(--danger-soft); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge.ok { background: var(--emerald-soft); color: var(--emerald); }
+    .badge.bulanan { background: var(--brass-soft); color: #8c6c13; border: 1px solid #efe0ae; }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .badge.danger { background: #fee2e2; color: var(--danger); border: 1px solid var(--danger-border); }
+
+    .num { font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+
+    /* Fixed Full-Width Bottom App Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(15, 76, 54, 0.06);
+    }
+    @media (min-width: 768px) {
+      .bottom-nav { padding: 10px 24px calc(10px + env(safe-area-inset-bottom)); }
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 10px 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .nav-btn.active {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 28, 21, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+    .modal h3 { margin: 0 0 12px; font-size: 1.05rem; }
+    .field { margin-bottom: 12px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #16241e;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN (Headerless Card) -->
+  <section class="login-screen" id="authView">
+    <div class="login-card">
+      <div class="kawung-bg login-hero">
+        <svg class="kawung-svg" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="kawung-login" width="64" height="64" patternUnits="userSpaceOnUse">
+              <ellipse cx="32" cy="14" rx="8" ry="12" fill="none" stroke="#c59b27" stroke-width="1"/>
+              <ellipse cx="32" cy="50" rx="8" ry="12" fill="none" stroke="#c59b27" stroke-width="1"/>
+              <ellipse cx="14" cy="32" rx="12" ry="8" fill="none" stroke="#c59b27" stroke-width="1"/>
+              <ellipse cx="50" cy="32" rx="12" ry="8" fill="none" stroke="#c59b27" stroke-width="1"/>
+              <circle cx="32" cy="32" r="2.2" fill="#c59b27"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="180" fill="url(#kawung-login)" />
+        </svg>
+        <div class="kawung-content">
+          <div class="hero-top">
+            <span class="pill-gold">RT 04 JOGJA</span>
+            <span class="hero-label">Portal Admin</span>
+          </div>
+          <h1>SEJIWA</h1>
+          <p>Sistem Jimpitan Warga • Masuk dengan PIN Admin 4 digit.</p>
+        </div>
+      </div>
+
+      <div class="login-body">
+        <label class="field-label" for="adminPinInput">PIN Admin</label>
+        <div class="pin-wrap">
+          <input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" />
+          <button type="button" class="pin-toggle" id="btnTogglePin">Lihat</button>
+        </div>
+        <div class="err-text" id="authError"></div>
+        <button type="button" class="primary" id="btnLogin" style="width:100%; padding:12px;">Masuk Admin</button>
+        <p class="muted" style="font-size:0.78rem; text-align:center; margin:12px 0 0;">PIN default prototipe: <code>9904</code></p>
+      </div>
+    </div>
+    <div class="login-footer">2027 © Sekawan | Powered by Caffeine</div>
+  </section>
+
+  <!-- APP PORTAL -->
+  <div id="adminApp" style="display:none;">
+    <header class="kawung-bg app-header">
+      <svg class="kawung-svg" viewBox="0 0 800 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="kawung-hdr" width="64" height="64" patternUnits="userSpaceOnUse">
+            <ellipse cx="32" cy="14" rx="8" ry="12" fill="none" stroke="#c59b27" stroke-width="1"/>
+            <ellipse cx="32" cy="50" rx="8" ry="12" fill="none" stroke="#c59b27" stroke-width="1"/>
+            <ellipse cx="14" cy="32" rx="12" ry="8" fill="none" stroke="#c59b27" stroke-width="1"/>
+            <ellipse cx="50" cy="32" rx="12" ry="8" fill="none" stroke="#c59b27" stroke-width="1"/>
+            <circle cx="32" cy="32" r="2.2" fill="#c59b27"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="120" fill="url(#kawung-hdr)" />
+      </svg>
+      <div class="kawung-content app-header-row">
+        <div>
+          <div class="brand-row">
+            <h1 class="brand-name">SEJIWA</h1>
+            <span class="pill-gold">Admin RT 04</span>
+          </div>
+          <p class="brand-sub">Sistem Jimpitan Warga • RT 04 Jogja</p>
+        </div>
+        <button type="button" class="btn-logout" id="btnLogout">Logout</button>
+      </div>
+    </header>
+
+    <main class="app-main" id="tabContent"></main>
+
+    <nav class="bottom-nav" role="tablist">
+      <button type="button" class="nav-btn active" data-tab="warga">Warga</button>
+      <button type="button" class="nav-btn" data-tab="grup">Grup</button>
+      <button type="button" class="nav-btn" data-tab="rekap">Rekap</button>
+      <button type="button" class="nav-btn" data-tab="kosong">Kosong</button>
+    </nav>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT WARGA -->
+  <div class="modal-backdrop" id="residentModal">
+    <div class="modal">
+      <h3 id="residentModalTitle">Tambah Warga</h3>
+      <div class="field">
+        <label class="field-label" for="resHouse">Nomor Rumah (pakai <code>x01</code> dst. jika tanpa nomor)</label>
+        <input id="resHouse" type="text" placeholder="Contoh: 14 atau x01" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="resName">Nama Kepala Keluarga</label>
+        <input id="resName" type="text" placeholder="Contoh: Bpk. Hendra" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="resStatus">Status Jimpitan</label>
+        <select id="resStatus">
+          <option value="aktif">Aktif (Harian)</option>
+          <option value="bulanan">Bulanan (Luar Kota)</option>
+        </select>
+      </div>
+      <div class="err-text" id="residentError"></div>
+      <div class="modal-actions">
+        <button type="button" class="ghost" data-close="residentModal">Batal</button>
+        <button type="button" class="primary" id="btnSaveResident">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RESET SIKLUS 2 LANGKAH -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal">
+      <h3>Reset Siklus Semua Grup</h3>
+      <div id="resetStep1">
+        <p class="muted" style="margin:0 0 10px; font-size:0.9rem;">
+          Semua catatan pengambilan jimpitan (terambil &amp; kosong) dari 7 grup ronda akan dihapus. Master warga dan PIN tetap aman.
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="ghost" data-close="resetModal">Batal</button>
+          <button type="button" class="danger" id="btnResetNext">Lanjut</button>
+        </div>
+      </div>
+      <div id="resetStep2" style="display:none;">
+        <div class="field">
+          <label class="field-label" for="resetConfirmInput">Ketik <code>RESET</code> untuk konfirmasi</label>
+          <input id="resetConfirmInput" type="text" placeholder="RESET" autocomplete="off" />
+        </div>
+        <div class="err-text" id="resetError"></div>
+        <div class="modal-actions">
+          <button type="button" class="ghost" id="btnResetBack">Kembali</button>
+          <button type="button" class="danger" id="btnResetExecute">Hapus Data Siklus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+    const ADMIN_PIN_KEY = 'jimpitan_v2_admin_pin';
+    const RESIDENTS_KEY = 'jimpitan_v2_residents';
+    const GROUPS_KEY = 'jimpitan_v2_groups';
+    const TARIF_KEY = 'jimpitan_v2_tarif';
+    const groupRecordsKey = (day) => `jimpitan_v2_records_${day.toLowerCase()}`;
+
+    const state = {
+      loggedIn: false,
+      tab: 'warga',
+      searchWarga: '',
+      filterStatusWarga: 'all',
+      filterGroupKosong: 'all',
+      searchKosong: '',
+      editingResidentId: null,
+      visiblePins: {},
+      residents: [],
+      groups: {},
+      recordsByDay: {},
+      tarif: 2000
+    };
+
+    const fmtDayMonth = (iso) => {
+      if (!iso) return '-';
+      const d = new Date(iso + 'T00:00:00');
+      if (Number.isNaN(d.getTime())) return iso;
+      return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short' }).format(d);
+    };
+    const fmtRupiah = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    }
+    function escapeAttr(s) { return escapeHtml(s).replaceAll("'", '&#39;'); }
+
+    function loadData() {
+      if (!localStorage.getItem(ADMIN_PIN_KEY)) localStorage.setItem(ADMIN_PIN_KEY, '9904');
+      if (!localStorage.getItem(TARIF_KEY)) localStorage.setItem(TARIF_KEY, '2000');
+
+      let groups = {};
+      try { groups = JSON.parse(localStorage.getItem(GROUPS_KEY) || '{}'); } catch {}
+      DAYS.forEach((day, idx) => {
+        if (!groups[day]) groups[day] = { pin: String(1111 + idx * 1111).slice(0, 4) };
+      });
+      localStorage.setItem(GROUPS_KEY, JSON.stringify(groups));
+
+      let residents = [];
+      try { residents = JSON.parse(localStorage.getItem(RESIDENTS_KEY) || '[]'); } catch {}
+      if (!Array.isArray(residents) || residents.length === 0) {
+        const names = [
+          'Bpk. Adi','Bpk. Agus','Bpk. Ahmad','Bpk. Andi','Bpk. Anton','Bpk. Arif','Bpk. Aryo','Bpk. Bagus','Bpk. Bambang','Bpk. Bayu',
+          'Bpk. Budi','Bpk. Cahyo','Bpk. Candra','Bpk. Dedi','Bpk. Deni','Bpk. Dimas','Bpk. Dodik','Bpk. Dwi','Bpk. Eko','Bpk. Endra',
+          'Bpk. Fajar','Bpk. Farid','Bpk. Ferry','Bpk. Galih','Bpk. Gilang','Bpk. Gunawan','Bpk. Hadi','Bpk. Hari','Bpk. Haris','Bpk. Hendra',
+          'Bpk. Heri','Bpk. Hidayat','Bpk. Ibnu','Bpk. Imam','Bpk. Indra','Bpk. Irfan','Bpk. Joko','Bpk. Joni','Bpk. Kamal','Bpk. Krisna',
+          'Bpk. Kurnia','Bpk. Lukman','Bpk. Maman','Bpk. Marwan','Bpk. Maulana','Bpk. Mukhlis','Bpk. Mulyono','Bpk. Nanda','Bpk. Nugroho','Bpk. Nur',
+          'Bpk. Oki','Bpk. Oscar','Bpk. Pandu','Bpk. Pratama','Bpk. Putra','Bpk. Rahmat','Bpk. Rian','Bpk. Ridwan','Bpk. Riky','Bpk. Rizal',
+          'Bpk. Roni','Bpk. Rudi','Bpk. Ryan','Bpk. Satria','Bpk. Sigit','Bpk. Slamet','Bpk. Sugeng','Bpk. Taufik','Bpk. Wahyu','Bpk. Yudha'
+        ];
+        residents = names.map((name, i) => ({
+          id: 'w-' + String(i + 1).padStart(2, '0'),
+          house: i < 62 ? String(i + 1) : 'x' + String(i - 61).padStart(2, '0'),
+          name,
+          status: (i === 67 || i === 68 || i === 69) ? 'bulanan' : 'aktif'
+        }));
+      } else {
+        // Migrasi status lama selain 'aktif' menjadi 'bulanan'
+        residents = residents.map(r => ({
+          ...r,
+          status: r.status === 'aktif' ? 'aktif' : 'bulanan'
+        }));
+      }
+      localStorage.setItem(RESIDENTS_KEY, JSON.stringify(residents));
+
+      const recordsByDay = {};
+      DAYS.forEach((day, dIdx) => {
+        const key = groupRecordsKey(day);
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
+        if (!Array.isArray(list) || list.length === 0) {
+          const dates = ['2026-11-30', '2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28'];
+          list = [];
+          residents.forEach((r, rIdx) => {
+            if (r.status !== 'aktif' || rIdx % 7 !== dIdx) return;
+            dates.forEach((date, tIdx) => {
+              let status = 'ambil';
+              if (r.id === 'w-03' && tIdx < 4) status = 'kosong';
+              if (r.id === 'w-11' && tIdx < 5) status = 'kosong';
+              if (r.id === 'w-22' && tIdx < 4) status = 'kosong';
+              if (r.id === 'w-01' && tIdx === 1) status = 'kosong';
+              if (r.id === 'w-18' && (tIdx === 0 || tIdx === 3)) status = 'kosong';
+              list.push({ id: `${day}-${r.id}-${date}`, residentId: r.id, date, status, amount: status === 'ambil' ? 2000 : 0 });
+            });
+          });
+          localStorage.setItem(key, JSON.stringify(list));
+        }
+        recordsByDay[day] = list;
+      });
+
+      state.residents = residents;
+      state.groups = groups;
+      state.recordsByDay = recordsByDay;
+      state.tarif = Number(localStorage.getItem(TARIF_KEY) || 2000);
+    }
+
+    function computeRecap() {
+      const residentMap = new Map(state.residents.map(r => [r.id, r]));
+      const rows = DAYS.map(day => {
+        let ambilCount = 0, kosongCount = 0, totalRp = 0, lastAmbilDate = '';
+        (state.recordsByDay[day] || []).forEach(rec => {
+          const res = residentMap.get(rec.residentId);
+          if (!res || res.status !== 'aktif') return;
+          if (rec.status === 'ambil') {
+            ambilCount++;
+            totalRp += Number(rec.amount || state.tarif || 0);
+            if (!lastAmbilDate || rec.date > lastAmbilDate) lastAmbilDate = rec.date;
+          } else if (rec.status === 'kosong') {
+            kosongCount++;
+          }
+        });
+        return { day, ambilCount, kosongCount, totalRp, lastAmbilDate };
+      });
+      return {
+        rows,
+        grandTotalRp: rows.reduce((s, r) => s + r.totalRp, 0),
+        totalAmbil: rows.reduce((s, r) => s + r.ambilCount, 0),
+        totalKosong: rows.reduce((s, r) => s + r.kosongCount, 0)
+      };
+    }
+
+    function computeGroupedKosong() {
+      const residentMap = new Map(state.residents.map(r => [r.id, r]));
+      const grouped = new Map();
+      DAYS.forEach(day => {
+        if (state.filterGroupKosong !== 'all' && state.filterGroupKosong !== day) return;
+        (state.recordsByDay[day] || []).forEach(rec => {
+          if (rec.status !== 'kosong') return;
+          const res = residentMap.get(rec.residentId);
+          if (!res || res.status !== 'aktif') return;
+          if (!grouped.has(res.id)) grouped.set(res.id, { residentId: res.id, house: res.house, name: res.name, dates: new Set() });
+          grouped.get(res.id).dates.add(rec.date);
+        });
+      });
+      const q = state.searchKosong.trim().toLowerCase();
+      return Array.from(grouped.values())
+        .map(it => ({ ...it, count: it.dates.size, datesSorted: Array.from(it.dates).sort() }))
+        .filter(it => !q || it.name.toLowerCase().includes(q) || String(it.house).toLowerCase().includes(q))
+        .sort((a, b) => b.count - a.count || String(a.house).localeCompare(String(b.house), 'id', { numeric: true }));
+    }
+
+    function render() {
+      document.getElementById('authView').style.display = state.loggedIn ? 'none' : 'flex';
+      document.getElementById('adminApp').style.display = state.loggedIn ? 'block' : 'none';
+      if (!state.loggedIn) return;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.tab);
+      });
+
+      const container = document.getElementById('tabContent');
+      if (state.tab === 'warga') renderWarga(container);
+      else if (state.tab === 'grup') renderGrup(container);
+      else if (state.tab === 'rekap') renderRekap(container);
+      else if (state.tab === 'kosong') renderKosong(container);
+    }
+
+    function renderWarga(container) {
+      const q = state.searchWarga.trim().toLowerCase();
+      const filtered = state.residents.filter(r => {
+        if (state.filterStatusWarga !== 'all' && r.status !== state.filterStatusWarga) return false;
+        return !q || r.name.toLowerCase().includes(q) || String(r.house).toLowerCase().includes(q);
+      });
+      const aktifCount = state.residents.filter(r => r.status === 'aktif').length;
+      const bulananCount = state.residents.filter(r => r.status === 'bulanan').length;
+
+      container.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Total Warga</div><div class="kpi-val">${state.residents.length}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Aktif (Harian)</div><div class="kpi-val">${aktifCount}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Bulanan (Luar Kota)</div><div class="kpi-val" style="color:#8c6c13;">${bulananCount}</div></div>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input id="searchWargaInput" type="search" placeholder="Cari nama / no rumah..." value="${escapeAttr(state.searchWarga)}" />
+              <select id="filterStatusWargaSelect">
+                <option value="all" ${state.filterStatusWarga === 'all' ? 'selected' : ''}>Semua Status</option>
+                <option value="aktif" ${state.filterStatusWarga === 'aktif' ? 'selected' : ''}>Aktif</option>
+                <option value="bulanan" ${state.filterStatusWarga === 'bulanan' ? 'selected' : ''}>Bulanan</option>
+              </select>
+            </div>
+            <button type="button" class="primary" id="btnAddResident">+ Tambah Warga</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:90px;">No</th><th>Nama</th><th style="width:110px;">Status</th><th style="width:90px;">Aksi</th></tr></thead>
+              <tbody>
+                ${filtered.length ? filtered.map(r => `
+                  <tr>
+                    <td class="num"><strong>${escapeHtml(r.house)}</strong></td>
+                    <td>${escapeHtml(r.name)}</td>
+                    <td><span class="badge ${r.status === 'aktif' ? 'ok' : 'bulanan'}">${r.status === 'aktif' ? 'Aktif' : 'Bulanan'}</span></td>
+                    <td><button type="button" class="ghost" data-edit-res="${r.id}">Edit</button></td>
+                  </tr>
+                `).join('') : `<tr><td colspan="4" class="muted" style="text-align:center;padding:18px;">Tidak ada data warga.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('searchWargaInput').addEventListener('input', e => { state.searchWarga = e.target.value; renderWarga(container); });
+      document.getElementById('filterStatusWargaSelect').addEventListener('change', e => { state.filterStatusWarga = e.target.value; renderWarga(container); });
+      document.getElementById('btnAddResident').addEventListener('click', () => openResidentModal(null));
+      container.querySelectorAll('[data-edit-res]').forEach(btn => btn.addEventListener('click', () => openResidentModal(btn.dataset.editRes)));
+    }
+
+    function renderGrup(container) {
+      container.innerHTML = `
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <strong>PIN 7 Group Ronda</strong>
+              <div class="muted" style="font-size:0.82rem;">Dipakai petugas untuk login di <code>sejiwa-ronda.html</code>.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="muted" style="font-size:0.82rem;">Tarif:</span>
+              <input id="tarifInput" type="number" min="0" step="500" style="width:110px;" value="${state.tarif}" />
+              <button type="button" class="primary" id="btnSaveTarif">Simpan</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Group Ronda</th><th style="width:160px;">PIN</th><th style="width:165px;">Aksi</th></tr></thead>
+              <tbody>
+                ${DAYS.map(day => {
+                  const shown = !!state.visiblePins[day];
+                  const pin = (state.groups[day] && state.groups[day].pin) || '';
+                  return `
+                    <tr>
+                      <td><strong>Group ${day}</strong></td>
+                      <td><input type="text" maxlength="8" data-pin-input="${day}" value="${escapeAttr(shown ? pin : '••••')}" ${shown ? '' : 'disabled'} style="width:120px;letter-spacing:0.16em;" /></td>
+                      <td style="display:flex;gap:6px;">
+                        <button type="button" class="ghost" data-toggle-pin="${day}">${shown ? 'Tutup' : 'Lihat'}</button>
+                        <button type="button" class="primary" data-save-pin="${day}">Simpan</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btnSaveTarif').addEventListener('click', () => {
+        state.tarif = Math.max(0, Number(document.getElementById('tarifInput').value || 0));
+        localStorage.setItem(TARIF_KEY, String(state.tarif));
+        showToast('Tarif jimpitan disimpan.');
+      });
+      container.querySelectorAll('[data-toggle-pin]').forEach(btn => btn.addEventListener('click', () => {
+        state.visiblePins[btn.dataset.togglePin] = !state.visiblePins[btn.dataset.togglePin];
+        renderGrup(container);
+      }));
+      container.querySelectorAll('[data-save-pin]').forEach(btn => btn.addEventListener('click', () => {
+        const day = btn.dataset.savePin;
+        if (!state.visiblePins[day]) { state.visiblePins[day] = true; renderGrup(container); return; }
+        const val = (container.querySelector(`[data-pin-input="${day}"]`).value || '').trim();
+        if (val.length < 4) { showToast('PIN minimal 4 karakter.'); return; }
+        state.groups[day] = { pin: val };
+        localStorage.setItem(GROUPS_KEY, JSON.stringify(state.groups));
+        showToast(`PIN Group ${day} diperbarui.`);
+      }));
+    }
+
+    function renderRekap(container) {
+      const recap = computeRecap();
+      container.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Total Perolehan Siklus</div><div class="kpi-val">${fmtRupiah(recap.grandTotalRp)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Terambil</div><div class="kpi-val">${recap.totalAmbil}x</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Kosong</div><div class="kpi-val danger">${recap.totalKosong}x</div></div>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <strong>Rekap per Group Ronda</strong>
+              <div class="muted" style="font-size:0.82rem;">Hanya menghitung warga berstatus Aktif (Harian).</div>
+            </div>
+            <button type="button" class="danger" id="btnOpenReset">Reset Siklus</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Group</th><th class="num">Terambil</th><th class="num">Kosong</th><th>Terakhir Ambil</th><th class="num">Perolehan</th></tr></thead>
+              <tbody>
+                ${recap.rows.map(r => `
+                  <tr>
+                    <td><strong>Group ${r.day}</strong></td>
+                    <td class="num">${r.ambilCount}x</td>
+                    <td class="num">${r.kosongCount}x</td>
+                    <td class="muted">${r.lastAmbilDate ? fmtDayMonth(r.lastAmbilDate) : '-'}</td>
+                    <td class="num"><strong>${fmtRupiah(r.totalRp)}</strong></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      document.getElementById('btnOpenReset').addEventListener('click', openResetModal);
+    }
+
+    function renderKosong(container) {
+      const items = computeGroupedKosong();
+      const totalKejadian = items.reduce((s, it) => s + it.count, 0);
+      const lebihTiga = items.filter(it => it.count > 3).length;
+
+      container.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Warga Kosong</div><div class="kpi-val">${items.length}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Kejadian</div><div class="kpi-val">${totalKejadian}x</div></div>
+          <div class="kpi-card"><div class="kpi-label">Kosong &gt; 3x</div><div class="kpi-val danger">${lebihTiga}</div></div>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <select id="filterGroupKosongSelect">
+                <option value="all" ${state.filterGroupKosong === 'all' ? 'selected' : ''}>Semua Group</option>
+                ${DAYS.map(d => `<option value="${d}" ${state.filterGroupKosong === d ? 'selected' : ''}>Group ${d}</option>`).join('')}
+              </select>
+              <input id="searchKosongInput" type="search" placeholder="Cari nama / no rumah..." value="${escapeAttr(state.searchKosong)}" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:85px;">No</th><th>Nama</th><th style="width:105px;">Frekuensi</th><th>Tanggal Kosong</th></tr></thead>
+              <tbody>
+                ${items.length ? items.map(it => {
+                  const heavy = it.count > 3;
+                  return `
+                    <tr class="${heavy ? 'row-heavy' : ''}">
+                      <td class="num"><strong>${escapeHtml(it.house)}</strong></td>
+                      <td>${escapeHtml(it.name)}</td>
+                      <td><span class="badge ${heavy ? 'danger' : 'warn'}">${it.count}x</span></td>
+                      <td>${escapeHtml(it.datesSorted.map(fmtDayMonth).join(', '))}</td>
+                    </tr>
+                  `;
+                }).join('') : `<tr><td colspan="4" class="muted" style="text-align:center;padding:18px;">Tidak ada warga yang kosong pada filter ini.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      document.getElementById('filterGroupKosongSelect').addEventListener('change', e => { state.filterGroupKosong = e.target.value; renderKosong(container); });
+      document.getElementById('searchKosongInput').addEventListener('input', e => { state.searchKosong = e.target.value; renderKosong(container); });
+    }
+
+    function openResidentModal(id) {
+      state.editingResidentId = id;
+      const res = id ? state.residents.find(r => r.id === id) : null;
+      document.getElementById('residentModalTitle').textContent = id ? 'Edit Warga' : 'Tambah Warga';
+      document.getElementById('resHouse').value = res ? res.house : '';
+      document.getElementById('resName').value = res ? res.name : '';
+      document.getElementById('resStatus').value = res ? res.status : 'aktif';
+      document.getElementById('residentError').textContent = '';
+      document.getElementById('residentModal').classList.add('open');
+      document.getElementById('resHouse').focus();
+    }
+
+    function saveResidentFromModal() {
+      const house = document.getElementById('resHouse').value.trim();
+      const name = document.getElementById('resName').value.trim();
+      const status = document.getElementById('resStatus').value;
+      if (!house || !name) { document.getElementById('residentError').textContent = 'No rumah dan nama wajib diisi.'; return; }
+      if (state.editingResidentId) {
+        const idx = state.residents.findIndex(r => r.id === state.editingResidentId);
+        if (idx >= 0) state.residents[idx] = { ...state.residents[idx], house, name, status };
+        showToast('Data warga diperbarui.');
+      } else {
+        state.residents.push({ id: 'w-' + Date.now(), house, name, status });
+        showToast('Warga baru ditambahkan.');
+      }
+      localStorage.setItem(RESIDENTS_KEY, JSON.stringify(state.residents));
+      document.getElementById('residentModal').classList.remove('open');
+      render();
+    }
+
+    function openResetModal() {
+      document.getElementById('resetStep1').style.display = 'block';
+      document.getElementById('resetStep2').style.display = 'none';
+      document.getElementById('resetConfirmInput').value = '';
+      document.getElementById('resetError').textContent = '';
+      document.getElementById('resetModal').classList.add('open');
+    }
+
+    function executeCycleReset() {
+      if (document.getElementById('resetConfirmInput').value.trim() !== 'RESET') {
+        document.getElementById('resetError').textContent = 'Ketik RESET dengan huruf kapital.';
+        return;
+      }
+      DAYS.forEach(day => {
+        state.recordsByDay[day] = [];
+        localStorage.setItem(groupRecordsKey(day), '[]');
+      });
+      document.getElementById('resetModal').classList.remove('open');
+      showToast('Data siklus 7 group ronda direset.');
+      render();
+    }
+
+    // Events
+    document.getElementById('btnTogglePin').addEventListener('click', () => {
+      const inp = document.getElementById('adminPinInput');
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      document.getElementById('btnTogglePin').textContent = isPass ? 'Tutup' : 'Lihat';
+    });
+    document.getElementById('btnLogin').addEventListener('click', () => {
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin !== (localStorage.getItem(ADMIN_PIN_KEY) || '9904')) {
+        document.getElementById('authError').textContent = 'PIN Admin salah.';
+        return;
+      }
+      document.getElementById('authError').textContent = '';
+      state.loggedIn = true;
+      document.getElementById('adminPinInput').value = '';
+      loadData();
+      render();
+    });
+    document.getElementById('adminPinInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btnLogin').click(); });
+    document.getElementById('btnLogout').addEventListener('click', () => { state.loggedIn = false; state.visiblePins = {}; render(); });
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.tab = btn.dataset.tab;
+      loadData();
+      render();
+    }));
+    document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => document.getElementById(btn.dataset.close).classList.remove('open')));
+    document.getElementById('btnSaveResident').addEventListener('click', saveResidentFromModal);
+    document.getElementById('btnResetNext').addEventListener('click', () => {
+      document.getElementById('resetStep1').style.display = 'none';
+      document.getElementById('resetStep2').style.display = 'block';
+      document.getElementById('resetConfirmInput').focus();
+    });
+    document.getElementById('btnResetBack').addEventListener('click', () => {
+      document.getElementById('resetStep2').style.display = 'none';
+      document.getElementById('resetStep1').style.display = 'block';
+    });
+    document.getElementById('btnResetExecute').addEventListener('click', executeCycleReset);
+
+    loadData();
+    render();
+  </script>
+</body>
+</html>
