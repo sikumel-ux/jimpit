@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEJIWA — Group Ronda RT 04 Jogja</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --surface-soft: #f8faf9;
+      --emerald: #0f4c36;
+      --emerald-dark: #093525;
+      --emerald-soft: #e7f1ed;
+      --brass: #c59b27;
+      --text: #16241e;
+      --muted: #64746d;
+      --border: #e1e8e4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 2px 10px rgba(15, 76, 54, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font: inherit; color: var(--text); }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button.primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--emerald-dark); }
+    button.pill-sm {
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(15, 76, 54, 0.1);
+    }
+
+    .kawung-bg {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b3a29 0%, #0f4c36 55%, #166044 100%);
+      color: #fff;
+    }
+    .kawung-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .kawung-content { position: relative; z-index: 1; }
+
+    /* Login Card */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(15, 76, 54, 0.12);
+      border: 1px solid var(--border);
+    }
+    .login-hero { padding: 24px 22px 26px; }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .pill-gold {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 155, 39, 0.65);
+      background: rgba(197, 155, 39, 0.18);
+      color: #f6e09e;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .hero-label { font-size: 0.8rem; color: rgba(255, 255, 255, 0.85); }
+    .login-hero h1 { margin: 0; font-size: 1.55rem; font-weight: 800; }
+    .login-hero p { margin: 4px 0 0; font-size: 0.86rem; color: rgba(255, 255, 255, 0.84); }
+    .login-body {
+      background: var(--surface);
+      margin-top: -12px;
+      border-radius: 16px 16px 0 0;
+      position: relative;
+      z-index: 2;
+      padding: 22px;
+    }
+    .field { margin-bottom: 14px; }
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #2f3e37;
+      margin-bottom: 6px;
+    }
+    .pin-wrap { position: relative; }
+    .pin-wrap input { padding-right: 68px; letter-spacing: 0.22em; }
+    .pin-toggle {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 6px 8px;
+    }
+    .err-text { color: var(--danger); font-size: 0.82rem; min-height: 18px; margin-bottom: 8px; }
+    .login-footer { margin-top: 22px; font-size: 0.76rem; color: var(--muted); text-align: center; }
+
+    /* Full-Width App */
+    #rondaApp {
+      min-height: 100vh;
+      width: 100%;
+      padding-bottom: 84px;
+    }
+    .app-header { padding: 16px; }
+    @media (min-width: 768px) { .app-header { padding: 18px 24px; } }
+    .app-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-name { font-size: 1.15rem; font-weight: 800; margin: 0; }
+    .brand-sub { font-size: 0.78rem; color: rgba(255, 255, 255, 0.82); margin: 2px 0 0; }
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+    }
+
+    .app-main { width: 100%; padding: 16px 14px 20px; }
+    @media (min-width: 768px) { .app-main { padding: 20px 24px 24px; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .summary-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .summary-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .summary-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--emerald);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .section-head strong { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); }
+    .section-head span { font-size: 0.78rem; color: var(--muted); }
+
+    .date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .date-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .date-row:hover { opacity: 0.85; }
+    .date-title { font-weight: 700; font-size: 0.96rem; }
+    .date-meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .date-meta .kosong-txt { color: var(--danger); font-weight: 600; }
+    .date-right { text-align: right; }
+    .date-rp { font-weight: 800; font-size: 0.98rem; font-variant-numeric: tabular-nums; }
+    .date-link { font-size: 0.76rem; color: var(--muted); }
+
+    /* List Ambil */
+    .res-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .res-item:last-child { border-bottom: none; }
+    .res-info { min-width: 0; }
+    .res-no { font-weight: 800; color: var(--emerald); margin-right: 6px; font-variant-numeric: tabular-nums; }
+    .res-name { font-weight: 600; font-size: 0.93rem; }
+    .toggle-pair { display: flex; gap: 6px; flex-shrink: 0; }
+    .t-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .t-btn.active-ambil {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+    .t-btn.active-kosong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge.ok { background: var(--emerald-soft); color: var(--emerald); }
+    .badge.danger { background: var(--danger-soft); color: var(--danger); }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(15, 76, 54, 0.06);
+    }
+    @media (min-width: 768px) { .bottom-nav { padding: 10px 24px calc(10px + env(safe-area-inset-bottom)); } }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 10px 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .nav-btn.active { background: var(--emerald); color: #fff; }
+
+    .muted { color: var(--muted); }
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN GROUP RONDA -->
+  <section class="login-screen" id="authView">
+    <div class="login-card">
+      <div class="kawung-bg login-hero">
+        <svg class="kawung-svg" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="kawung-ronda" width="64" height="64" patternUnits="userSpaceOnUse">
+              <ellipse cx="32" cy="14" rx="8" ry="12" fill="none" stroke="#c59b27" stroke-width="1"/>
+              <ellipse cx="32" cy="50" rx="8" ry="12" fill="none" stroke="#c59b27" stroke-width="1"/>
+              <ellipse cx="14" cy="32" rx="12" ry="8" fill="none" stroke="#c59b27" stroke-width="1"/>
+              <ellipse cx="50" cy="32" rx="12" ry="8" fill="none" stroke="#c59b27" stroke-width="1"/>
+              <circle cx="32" cy="32" r="2.2" fill="#c59b27"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="180" fill="url(#kawung-ronda)" />
+        </svg>
+        <div class="kawung-content">
+          <div class="hero-top">
+            <span class="pill-gold">RT 04 JOGJA</span>
+            <span class="hero-label">Jadwal Ronda</span>
+          </div>
+          <h1>SEJIWA</h1>
+          <p>Sistem Jimpitan Warga • Masuk sesuai jadwal ronda dan PIN 4 digit.</p>
+        </div>
+      </div>
+
+      <div class="login-body">
+        <div class="field">
+          <label class="field-label" for="daySelect">Jadwal Group Ronda</label>
+          <select id="daySelect">
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Jumat">Jumat</option>
+            <option value="Sabtu">Sabtu</option>
+            <option value="Minggu">Minggu</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="pinInput">PIN Jadwal</label>
+          <div class="pin-wrap">
+            <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" />
+            <button type="button" class="pin-toggle" id="btnTogglePin">Lihat</button>
+          </div>
+        </div>
+        <div class="err-text" id="authError"></div>
+        <button type="button" class="primary" id="btnLogin" style="width:100%; padding:12px;">Masuk Jadwal</button>
+        <p class="muted" style="font-size:0.78rem; text-align:center; margin:12px 0 0;">Contoh PIN default: Senin <code>1111</code>, Selasa <code>2222</code>, dst.</p>
+      </div>
+    </div>
+    <div class="login-footer">2027 © Sekawan | Powered by Caffeine</div>
+  </section>
+
+  <!-- APP GROUP RONDA -->
+  <div id="rondaApp" style="display:none;">
+    <header class="kawung-bg app-header">
+      <svg class="kawung-svg" viewBox="0 0 800 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="kawung-rhdr" width="64" height="64" patternUnits="userSpaceOnUse">
+            <ellipse cx="32" cy="14" rx="8" ry="12" fill="none" stroke="#c59b27" stroke-width="1"/>
+            <ellipse cx="32" cy="50" rx="8" ry="12" fill="none" stroke="#c59b27" stroke-width="1"/>
+            <ellipse cx="14" cy="32" rx="12" ry="8" fill="none" stroke="#c59b27" stroke-width="1"/>
+            <ellipse cx="50" cy="32" rx="12" ry="8" fill="none" stroke="#c59b27" stroke-width="1"/>
+            <circle cx="32" cy="32" r="2.2" fill="#c59b27"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="120" fill="url(#kawung-rhdr)" />
+      </svg>
+      <div class="kawung-content app-header-row">
+        <div>
+          <div class="brand-row">
+            <h1 class="brand-name">SEJIWA</h1>
+            <span class="pill-gold" id="groupBadge">Group Senin</span>
+          </div>
+          <p class="brand-sub">Sistem Jimpitan Warga • RT 04 Jogja</p>
+        </div>
+        <button type="button" class="btn-logout" id="btnLogout">Logout</button>
+      </div>
+    </header>
+
+    <main class="app-main" id="tabContent"></main>
+
+    <nav class="bottom-nav" role="tablist">
+      <button type="button" class="nav-btn active" data-tab="rekap">Rekap</button>
+      <button type="button" class="nav-btn" data-tab="ambil">Ambil</button>
+    </nav>
+  </div>
+
+  <script>
+    const DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+    const RESIDENTS_KEY = 'jimpitan_v2_residents';
+    const GROUPS_KEY = 'jimpitan_v2_groups';
+    const TARIF_KEY = 'jimpitan_v2_tarif';
+    const groupRecordsKey = (day) => `jimpitan_v2_records_${day.toLowerCase()}`;
+
+    const todayIso = () => new Date().toISOString().slice(0, 10);
+    const fmtDayMonth = (iso) => {
+      if (!iso) return '-';
+      const d = new Date(iso + 'T00:00:00');
+      if (Number.isNaN(d.getTime())) return iso;
+      return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short' }).format(d);
+    };
+    const fmtRupiah = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    const escapeHtml = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+    const state = {
+      loggedIn: false,
+      day: 'Senin',
+      tab: 'rekap',
+      selectedDate: todayIso(),
+      detailDate: null,
+      search: '',
+      residents: [],
+      records: [],
+      tarif: 2000
+    };
+
+    function getGroups() {
+      let groups = {};
+      try { groups = JSON.parse(localStorage.getItem(GROUPS_KEY) || '{}'); } catch {}
+      DAYS.forEach((day, idx) => {
+        if (!groups[day]) groups[day] = { pin: String(1111 + idx * 1111).slice(0, 4) };
+      });
+      localStorage.setItem(GROUPS_KEY, JSON.stringify(groups));
+      return groups;
+    }
+
+    function loadGroupData() {
+      state.tarif = Number(localStorage.getItem(TARIF_KEY) || 2000);
+      let residents = [];
+      try { residents = JSON.parse(localStorage.getItem(RESIDENTS_KEY) || '[]'); } catch {}
+      state.residents = Array.isArray(residents) ? residents.filter(r => r.status === 'aktif') : [];
+
+      let records = [];
+      try { records = JSON.parse(localStorage.getItem(groupRecordsKey(state.day)) || '[]'); } catch {}
+      state.records = Array.isArray(records) ? records : [];
+    }
+
+    function saveRecords() {
+      localStorage.setItem(groupRecordsKey(state.day), JSON.stringify(state.records));
+    }
+
+    function setRecord(residentId, status) {
+      const date = state.selectedDate;
+      const idx = state.records.findIndex(r => r.residentId === residentId && r.date === date);
+      const entry = {
+        id: `${state.day}-${residentId}-${date}`,
+        residentId,
+        date,
+        status,
+        amount: status === 'ambil' ? state.tarif : 0
+      };
+      if (idx >= 0) {
+        if (state.records[idx].status === status) state.records.splice(idx, 1); // ketuk ulang untuk batal
+        else state.records[idx] = entry;
+      } else {
+        state.records.push(entry);
+      }
+      saveRecords();
+      renderAmbil(document.getElementById('tabContent'));
+    }
+
+    function render() {
+      document.getElementById('authView').style.display = state.loggedIn ? 'none' : 'flex';
+      document.getElementById('rondaApp').style.display = state.loggedIn ? 'block' : 'none';
+      if (!state.loggedIn) return;
+
+      document.getElementById('groupBadge').textContent = `Group ${state.day}`;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.tab);
+      });
+
+      const container = document.getElementById('tabContent');
+      if (state.tab === 'rekap') renderRekap(container);
+      else renderAmbil(container);
+    }
+
+    function renderRekap(container) {
+      const resMap = new Map(state.residents.map(r => [r.id, r]));
+      const byDate = new Map();
+      let grandTotal = 0;
+
+      state.records.forEach(rec => {
+        if (!resMap.has(rec.residentId)) return;
+        if (!byDate.has(rec.date)) byDate.set(rec.date, { date: rec.date, ambil: 0, kosong: 0, totalRp: 0, items: [] });
+        const bucket = byDate.get(rec.date);
+        if (rec.status === 'ambil') {
+          bucket.ambil++;
+          const rp = Number(rec.amount || state.tarif || 0);
+          bucket.totalRp += rp;
+          grandTotal += rp;
+        } else if (rec.status === 'kosong') {
+          bucket.kosong++;
+        }
+        bucket.items.push({ ...rec, resident: resMap.get(rec.residentId) });
+      });
+
+      const dateList = Array.from(byDate.values()).sort((a, b) => b.date.localeCompare(a.date));
+
+      if (state.detailDate && byDate.has(state.detailDate)) {
+        const d = byDate.get(state.detailDate);
+        d.items.sort((a, b) => String(a.resident.house).localeCompare(String(b.resident.house), 'id', { numeric: true }));
+        container.innerHTML = `
+          <div class="card">
+            <div class="section-head">
+              <strong>Detail Tanggal ${fmtDayMonth(d.date)}</strong>
+              <button type="button" class="pill-sm" id="btnBackRekap">← Kembali</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th style="width:80px;">No</th><th>Nama</th><th style="width:110px;">Status</th></tr></thead>
+                <tbody>
+                  ${d.items.map(it => `
+                    <tr>
+                      <td class="num"><strong>${escapeHtml(it.resident.house)}</strong></td>
+                      <td>${escapeHtml(it.resident.name)}</td>
+                      <td><span class="badge ${it.status === 'ambil' ? 'ok' : 'danger'}">${it.status === 'ambil' ? 'Terambil' : 'Kosong'}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        document.getElementById('btnBackRekap').addEventListener('click', () => { state.detailDate = null; renderRekap(container); });
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="card summary-card">
+          <div>
+            <div class="summary-label">Rekap Total Terambil</div>
+            <div class="summary-val">${fmtRupiah(grandTotal)}</div>
+          </div>
+          <button type="button" class="primary pill-sm" id="btnGoAmbil">+ Ambil</button>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <strong>Rekap Per Tanggal</strong>
+            <span>Ketuk tanggal untuk detail</span>
+          </div>
+          ${dateList.length ? dateList.map(d => `
+            <div class="date-row" data-date="${d.date}">
+              <div>
+                <div class="date-title">${fmtDayMonth(d.date)}</div>
+                <div class="date-meta">${d.ambil} ngisi • <span class="kosong-txt">${d.kosong} kosong</span></div>
+              </div>
+              <div class="date-right">
+                <div class="date-rp">${fmtRupiah(d.totalRp)}</div>
+                <div class="date-link">Lihat tabel →</div>
+              </div>
+            </div>
+          `).join('') : `<p class="muted" style="text-align:center; padding:18px 0; margin:0;">Belum ada catatan jimpitan untuk Group ${state.day}.</p>`}
+        </div>
+      `;
+
+      document.getElementById('btnGoAmbil').addEventListener('click', () => { state.tab = 'ambil'; render(); });
+      container.querySelectorAll('.date-row').forEach(row => {
+        row.addEventListener('click', () => { state.detailDate = row.dataset.date; renderRekap(container); });
+      });
+    }
+
+    function renderAmbil(container) {
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.residents.filter(r => !q || r.name.toLowerCase().includes(q) || String(r.house).toLowerCase().includes(q));
+      const recMap = new Map(state.records.filter(r => r.date === state.selectedDate).map(r => [r.residentId, r.status]));
+
+      container.innerHTML = `
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px;">
+            <div style="flex:1; min-width:150px;">
+              <label class="field-label" for="ambilDate" style="margin-bottom:4px;">Tanggal Ronda</label>
+              <input id="ambilDate" type="date" value="${state.selectedDate}" />
+            </div>
+            <div style="flex:2; min-width:180px;">
+              <label class="field-label" for="ambilSearch" style="margin-bottom:4px;">Cari Warga Aktif</label>
+              <input id="ambilSearch" type="search" placeholder="Nama / no rumah..." value="${escapeHtml(state.search)}" />
+            </div>
+          </div>
+
+          ${filtered.length ? filtered.map(r => {
+            const st = recMap.get(r.id) || '';
+            return `
+              <div class="res-item">
+                <div class="res-info">
+                  <span class="res-no">${escapeHtml(r.house)}</span>
+                  <span class="res-name">${escapeHtml(r.name)}</span>
+                </div>
+                <div class="toggle-pair">
+                  <button type="button" class="t-btn ${st === 'ambil' ? 'active-ambil' : ''}" data-act="ambil" data-res="${r.id}">Ambil</button>
+                  <button type="button" class="t-btn ${st === 'kosong' ? 'active-kosong' : ''}" data-act="kosong" data-res="${r.id}">Kosong</button>
+                </div>
+              </div>
+            `;
+          }).join('') : `<p class="muted" style="text-align:center; padding:18px 0; margin:0;">Tidak ada warga aktif ditemukan.</p>`}
+        </div>
+      `;
+
+      document.getElementById('ambilDate').addEventListener('change', e => {
+        state.selectedDate = e.target.value || todayIso();
+        renderAmbil(container);
+      });
+      document.getElementById('ambilSearch').addEventListener('input', e => {
+        state.search = e.target.value;
+        renderAmbil(container);
+      });
+      container.querySelectorAll('[data-act]').forEach(btn => {
+        btn.addEventListener('click', () => setRecord(btn.dataset.res, btn.dataset.act));
+      });
+    }
+
+    // Events
+    document.getElementById('btnTogglePin').addEventListener('click', () => {
+      const inp = document.getElementById('pinInput');
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      document.getElementById('btnTogglePin').textContent = isPass ? 'Tutup' : 'Lihat';
+    });
+    document.getElementById('btnLogin').addEventListener('click', () => {
+      const day = document.getElementById('daySelect').value;
+      const pin = document.getElementById('pinInput').value.trim();
+      const groups = getGroups();
+      if (!groups[day] || groups[day].pin !== pin) {
+        document.getElementById('authError').textContent = `PIN untuk Group ${day} salah.`;
+        return;
+      }
+      document.getElementById('authError').textContent = '';
+      state.day = day;
+      state.loggedIn = true;
+      state.detailDate = null;
+      document.getElementById('pinInput').value = '';
+      loadGroupData();
+      render();
+    });
+    document.getElementById('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btnLogin').click(); });
+    document.getElementById('btnLogout').addEventListener('click', () => { state.loggedIn = false; render(); });
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.tab = btn.dataset.tab;
+      state.detailDate = null;
+      loadGroupData();
+      render();
+    }));
+
+    getGroups();
+    render();
+  </script>
+</body>
+</html>
