@@ -12,10 +12,12 @@
       --bg: #f4f6f5;
       --surface: #ffffff;
       --surface-soft: #f8faf9;
+      --surface-locked: #f1f5f3;
       --emerald: #0f4c36;
       --emerald-dark: #093525;
       --emerald-soft: #e7f1ed;
       --brass: #c59b27;
+      --brass-soft: #fdf6e3;
       --text: #16241e;
       --muted: #64746d;
       --border: #e1e8e4;
@@ -48,8 +50,12 @@
       font-weight: 600;
       transition: all 0.15s ease;
     }
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
     button.primary { background: var(--emerald); border-color: var(--emerald); color: #fff; }
-    button.primary:hover { background: var(--emerald-dark); }
+    button.primary:hover:not(:disabled) { background: var(--emerald-dark); }
     button.ghost { background: transparent; }
     button.pill-sm { border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; }
 
@@ -195,22 +201,95 @@
     .date-rp { font-weight: 800; font-size: 0.98rem; font-variant-numeric: tabular-nums; }
     .date-link { font-size: 0.76rem; color: var(--muted); }
 
+    /* Progress & Filter Pills di Tab Ambil */
+    .progress-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .f-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .f-pill.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    /* Item Warga + Lock State */
     .res-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 0;
+      padding: 11px 10px;
       border-bottom: 1px solid var(--border);
+      border-radius: 10px;
+      transition: background 0.15s ease;
     }
     .res-item:last-child { border-bottom: none; }
-    .res-info { min-width: 0; }
-    .res-no { font-weight: 800; color: var(--emerald); margin-right: 6px; font-variant-numeric: tabular-nums; }
-    .res-name { font-weight: 600; font-size: 0.93rem; }
-    .toggle-pair { display: flex; gap: 6px; flex-shrink: 0; }
-    .t-btn { padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; border: 1px solid var(--border); background: var(--surface-soft); color: var(--muted); }
+    .res-item.is-locked {
+      background: var(--surface-locked);
+    }
+    .res-info { min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .res-no { font-weight: 800; color: var(--emerald); font-variant-numeric: tabular-nums; }
+    .res-name { font-weight: 600; font-size: 0.92rem; }
+    .res-item.is-locked .res-name { color: var(--muted); }
+
+    .toggle-pair { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .t-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
     .t-btn.active-ambil { background: var(--emerald); border-color: var(--emerald); color: #fff; }
     .t-btn.active-kosong { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .lock-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .lock-chip.ambil {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #c6dfd5;
+    }
+    .lock-chip.kosong {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .unlock-btn {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      background: #fff;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .unlock-btn:hover { color: var(--text); border-color: #cbd5e1; }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
@@ -241,7 +320,6 @@
     .nav-btn { border: none; background: transparent; color: var(--muted); border-radius: 999px; padding: 10px 8px; font-size: 0.88rem; font-weight: 700; }
     .nav-btn.active { background: var(--emerald); color: #fff; }
 
-    /* Modal Pop-up Ambil Jimpitan */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -265,6 +343,23 @@
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
     .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .preset-btn { padding: 6px 10px; font-size: 0.78rem; border-radius: 999px; background: var(--surface-soft); }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #16241e;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .muted { color: var(--muted); }
     .num { font-variant-numeric: tabular-nums; }
@@ -359,7 +454,7 @@
     </nav>
   </div>
 
-  <!-- MODAL POP-UP AMBIL JIMMITAN -->
+  <!-- MODAL POP-UP AMBIL JIMPITAN -->
   <div class="modal-backdrop" id="ambilModal">
     <div class="modal">
       <h3>Ambil Jimpitan</h3>
@@ -376,10 +471,27 @@
       </div>
       <div class="modal-actions">
         <button type="button" class="ghost" id="btnCancelAmbil">Batal</button>
-        <button type="button" class="primary" id="btnConfirmAmbil">Simpan Nominal</button>
+        <button type="button" class="primary" id="btnConfirmAmbil">Simpan &amp; Kunci</button>
       </div>
     </div>
   </div>
+
+  <!-- MODAL KONFIRMASI BUKA KUNCI (ANTI DOUBLE) -->
+  <div class="modal-backdrop" id="unlockModal">
+    <div class="modal">
+      <h3>Buka Kunci Rumah?</h3>
+      <p class="muted" id="unlockModalSub" style="margin:0 0 10px; font-size:0.86rem;"></p>
+      <p style="margin:0; font-size:0.84rem; color:#475569;">
+        Status rumah ini sudah terkunci agar tidak dobel diambil petugas lain. Buka kunci hanya jika terjadi salah pencet.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="ghost" id="btnCancelUnlock">Batal</button>
+        <button type="button" class="primary" id="btnConfirmUnlock">Buka Kunci</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
     const DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
@@ -406,14 +518,24 @@
       loggedIn: DAYS.includes(savedDay),
       day: DAYS.includes(savedDay) ? savedDay : 'Senin',
       tab: localStorage.getItem(RONDA_TAB_KEY) || 'rekap',
-      selectedDate: '2026-12-28',
+      selectedDate: todayIso(),
       detailDate: null,
       search: '',
+      ambilFilter: 'all', // 'all' | 'belum' | 'locked'
       residents: [],
       records: [],
       tarif: 2000,
-      pendingResidentId: null
+      pendingResidentId: null,
+      pendingUnlockResidentId: null
     };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
 
     function buildSampleResidents() {
       const names = [
@@ -446,7 +568,7 @@
           if (r.id === 'w-22' && tIdx < 4) status = 'kosong';
           if (r.id === 'w-01' && tIdx === 1) status = 'kosong';
           if (r.id === 'w-18' && (tIdx === 0 || tIdx === 3)) status = 'kosong';
-          list.push({ id: `${day}-${r.id}-${date}`, residentId: r.id, date, status, amount: status === 'ambil' ? 2000 : 0 });
+          list.push({ id: `${day}-${r.id}-${date}`, residentId: r.id, date, status, amount: status === 'ambil' ? 2000 : 0, locked: true });
         });
       });
       return list;
@@ -496,22 +618,33 @@
 
       let records = [];
       try { records = JSON.parse(localStorage.getItem(groupRecordsKey(state.day)) || '[]'); } catch {}
-      state.records = Array.isArray(records) ? records : [];
+      // Setiap record yang sudah ada otomatis dianggap terkunci (anti-double)
+      state.records = Array.isArray(records) ? records.map(r => ({ ...r, locked: r.locked !== false })) : [];
     }
 
     function saveRecords() {
       localStorage.setItem(groupRecordsKey(state.day), JSON.stringify(state.records));
     }
 
+    function isLockedOnDate(residentId) {
+      const rec = state.records.find(r => r.residentId === residentId && r.date === state.selectedDate);
+      return !!(rec && rec.locked !== false);
+    }
+
     function openAmbilModal(residentId) {
+      // Cek ulang dari storage terbaru agar tidak tabrakan antar petugas
+      loadGroupData();
+      if (isLockedOnDate(residentId)) {
+        showToast('Rumah ini sudah dicatat & terkunci.');
+        renderAmbil(document.getElementById('tabContent'));
+        return;
+      }
       const res = state.residents.find(r => r.id === residentId);
       if (!res) return;
-      const existing = state.records.find(r => r.residentId === residentId && r.date === state.selectedDate);
-      const defaultNominal = existing && existing.status === 'ambil' ? Number(existing.amount || state.tarif) : state.tarif;
 
       state.pendingResidentId = residentId;
       document.getElementById('ambilModalSub').textContent = `No. ${res.house} • ${res.name} (${fmtDayMonth(state.selectedDate)})`;
-      document.getElementById('ambilNominalInput').value = String(defaultNominal);
+      document.getElementById('ambilNominalInput').value = String(state.tarif);
       document.getElementById('ambilModal').classList.add('open');
       document.getElementById('ambilNominalInput').focus();
     }
@@ -519,29 +652,65 @@
     function confirmAmbilModal() {
       const residentId = state.pendingResidentId;
       if (!residentId) return;
+      loadGroupData();
+      if (isLockedOnDate(residentId)) {
+        state.pendingResidentId = null;
+        document.getElementById('ambilModal').classList.remove('open');
+        showToast('Sudah tercatat oleh petugas lain.');
+        renderAmbil(document.getElementById('tabContent'));
+        return;
+      }
       const amount = Math.max(0, Number(document.getElementById('ambilNominalInput').value || state.tarif || 0));
       const date = state.selectedDate;
       const idx = state.records.findIndex(r => r.residentId === residentId && r.date === date);
-      const entry = { id: `${state.day}-${residentId}-${date}`, residentId, date, status: 'ambil', amount };
+      const entry = { id: `${state.day}-${residentId}-${date}`, residentId, date, status: 'ambil', amount, locked: true };
       if (idx >= 0) state.records[idx] = entry;
       else state.records.push(entry);
       saveRecords();
       state.pendingResidentId = null;
       document.getElementById('ambilModal').classList.remove('open');
+      showToast(`Tersimpan & terkunci (${fmtRupiah(amount)})`);
       renderAmbil(document.getElementById('tabContent'));
     }
 
-    function setKosong(residentId) {
+    function setKosongLocked(residentId) {
+      loadGroupData();
+      if (isLockedOnDate(residentId)) {
+        showToast('Rumah ini sudah dicatat & terkunci.');
+        renderAmbil(document.getElementById('tabContent'));
+        return;
+      }
       const date = state.selectedDate;
       const idx = state.records.findIndex(r => r.residentId === residentId && r.date === date);
-      if (idx >= 0 && state.records[idx].status === 'kosong') {
-        state.records.splice(idx, 1);
-      } else {
-        const entry = { id: `${state.day}-${residentId}-${date}`, residentId, date, status: 'kosong', amount: 0 };
-        if (idx >= 0) state.records[idx] = entry;
-        else state.records.push(entry);
-      }
+      const entry = { id: `${state.day}-${residentId}-${date}`, residentId, date, status: 'kosong', amount: 0, locked: true };
+      if (idx >= 0) state.records[idx] = entry;
+      else state.records.push(entry);
       saveRecords();
+      showToast('Dicatat Kosong & terkunci.');
+      renderAmbil(document.getElementById('tabContent'));
+    }
+
+    function openUnlockModal(residentId) {
+      const res = state.residents.find(r => r.id === residentId);
+      const rec = state.records.find(r => r.residentId === residentId && r.date === state.selectedDate);
+      if (!res || !rec) return;
+      state.pendingUnlockResidentId = residentId;
+      const label = rec.status === 'ambil' ? fmtRupiah(rec.amount || state.tarif) : 'Kosong';
+      document.getElementById('unlockModalSub').textContent = `No. ${res.house} • ${res.name} (Status saat ini: ${label})`;
+      document.getElementById('unlockModal').classList.add('open');
+    }
+
+    function confirmUnlockModal() {
+      const residentId = state.pendingUnlockResidentId;
+      if (!residentId) return;
+      const idx = state.records.findIndex(r => r.residentId === residentId && r.date === state.selectedDate);
+      if (idx >= 0) {
+        state.records.splice(idx, 1);
+        saveRecords();
+      }
+      state.pendingUnlockResidentId = null;
+      document.getElementById('unlockModal').classList.remove('open');
+      showToast('Kunci dibuka. Silakan input ulang.');
       renderAmbil(document.getElementById('tabContent'));
     }
 
@@ -653,9 +822,18 @@
     }
 
     function renderAmbil(container) {
-      const q = state.search.trim().toLowerCase();
-      const filtered = state.residents.filter(r => !q || r.name.toLowerCase().includes(q) || String(r.house).toLowerCase().includes(q));
       const recMap = new Map(state.records.filter(r => r.date === state.selectedDate).map(r => [r.residentId, r]));
+      const totalAktif = state.residents.length;
+      const lockedCount = state.residents.filter(r => recMap.has(r.id)).length;
+      const sisaCount = Math.max(0, totalAktif - lockedCount);
+
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.residents.filter(r => {
+        const hasRec = recMap.has(r.id);
+        if (state.ambilFilter === 'belum' && hasRec) return false;
+        if (state.ambilFilter === 'locked' && !hasRec) return false;
+        return !q || r.name.toLowerCase().includes(q) || String(r.house).toLowerCase().includes(q);
+      });
 
       container.innerHTML = `
         <div class="card">
@@ -670,31 +848,76 @@
             </div>
           </div>
 
+          <div class="progress-strip">
+            <span>Tercatat &amp; Terkunci: <strong style="color:var(--emerald);">${lockedCount}</strong> / ${totalAktif} rumah</span>
+            <span class="muted">Sisa belum diambil: <strong>${sisaCount}</strong></span>
+          </div>
+
+          <div class="filter-pills">
+            <button type="button" class="f-pill ${state.ambilFilter === 'all' ? 'active' : ''}" data-afilter="all">Semua (${totalAktif})</button>
+            <button type="button" class="f-pill ${state.ambilFilter === 'belum' ? 'active' : ''}" data-afilter="belum">Belum Diambil (${sisaCount})</button>
+            <button type="button" class="f-pill ${state.ambilFilter === 'locked' ? 'active' : ''}" data-afilter="locked">Terkunci (${lockedCount})</button>
+          </div>
+
           ${filtered.length ? filtered.map(r => {
             const rec = recMap.get(r.id);
-            const st = rec ? rec.status : '';
+            const locked = !!rec;
+            const isAmbil = rec && rec.status === 'ambil';
             return `
-              <div class="res-item">
+              <div class="res-item ${locked ? 'is-locked' : ''}">
                 <div class="res-info">
                   <span class="res-no">${escapeHtml(r.house)}</span>
                   <span class="res-name">${escapeHtml(r.name)}</span>
-                  ${st === 'ambil' ? `<span class="badge ok" style="margin-left:6px;">${fmtRupiah(rec.amount || state.tarif)}</span>` : ''}
                 </div>
                 <div class="toggle-pair">
-                  <button type="button" class="t-btn ${st === 'ambil' ? 'active-ambil' : ''}" data-act="ambil" data-res="${r.id}">Ambil</button>
-                  <button type="button" class="t-btn ${st === 'kosong' ? 'active-kosong' : ''}" data-act="kosong" data-res="${r.id}">Kosong</button>
+                  ${locked ? `
+                    <span class="lock-chip ${isAmbil ? 'ambil' : 'kosong'}">🔒 ${isAmbil ? fmtRupiah(rec.amount || state.tarif) : 'Kosong'}</span>
+                    <button type="button" class="unlock-btn" data-unlock="${r.id}">Ubah</button>
+                  ` : `
+                    <button type="button" class="t-btn" data-act="ambil" data-res="${r.id}">Ambil</button>
+                    <button type="button" class="t-btn" data-act="kosong" data-res="${r.id}">Kosong</button>
+                  `}
                 </div>
               </div>
             `;
-          }).join('') : `<p class="muted" style="text-align:center; padding:18px 0; margin:0;">Tidak ada warga aktif ditemukan.</p>`}
+          }).join('') : `<p class="muted" style="text-align:center; padding:18px 0; margin:0;">Tidak ada data warga pada filter ini.</p>`}
         </div>
       `;
 
-      document.getElementById('ambilDate').addEventListener('change', e => { state.selectedDate = e.target.value || todayIso(); renderAmbil(container); });
-      document.getElementById('ambilSearch').addEventListener('input', e => { state.search = e.target.value; renderAmbil(container); });
-      container.querySelectorAll('[data-act="ambil"]').forEach(btn => btn.addEventListener('click', () => openAmbilModal(btn.dataset.res)));
-      container.querySelectorAll('[data-act="kosong"]').forEach(btn => btn.addEventListener('click', () => setKosong(btn.dataset.res)));
+      document.getElementById('ambilDate').addEventListener('change', e => {
+        state.selectedDate = e.target.value || todayIso();
+        loadGroupData();
+        renderAmbil(container);
+      });
+      document.getElementById('ambilSearch').addEventListener('input', e => {
+        state.search = e.target.value;
+        renderAmbil(container);
+      });
+      container.querySelectorAll('[data-afilter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ambilFilter = btn.dataset.afilter;
+          renderAmbil(container);
+        });
+      });
+      container.querySelectorAll('[data-act="ambil"]').forEach(btn => {
+        btn.addEventListener('click', () => openAmbilModal(btn.dataset.res));
+      });
+      container.querySelectorAll('[data-act="kosong"]').forEach(btn => {
+        btn.addEventListener('click', () => setKosongLocked(btn.dataset.res));
+      });
+      container.querySelectorAll('[data-unlock]').forEach(btn => {
+        btn.addEventListener('click', () => openUnlockModal(btn.dataset.unlock));
+      });
     }
+
+    // Sinkronisasi otomatis jika tab lain / petugas lain mengupdate localStorage
+    window.addEventListener('storage', (e) => {
+      if (!state.loggedIn) return;
+      if (e.key === groupRecordsKey(state.day) || e.key === RESIDENTS_KEY || e.key === TARIF_KEY) {
+        loadGroupData();
+        render();
+      }
+    });
 
     document.getElementById('btnTogglePin').addEventListener('click', () => {
       const inp = document.getElementById('pinInput');
@@ -743,6 +966,12 @@
         document.getElementById('ambilNominalInput').value = btn.dataset.preset;
       });
     });
+
+    document.getElementById('btnCancelUnlock').addEventListener('click', () => {
+      state.pendingUnlockResidentId = null;
+      document.getElementById('unlockModal').classList.remove('open');
+    });
+    document.getElementById('btnConfirmUnlock').addEventListener('click', confirmUnlockModal);
 
     ensureSeededSample();
     if (state.loggedIn) loadGroupData();
