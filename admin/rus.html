@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEJIWA — Portal Admin RT 04 Jogja</title>
+  <meta name="theme-color" content="#013950" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            snavy: '#013950',
+            smineral: '#3b827e',
+            ssage: '#d1d098',
+            ssand: '#d2a56e',
+            sterracotta: '#b16253',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { font-family: 'Poppins', system-ui, -apple-system, sans-serif; }
+    body {
+      background-color: #e6ecea;
+      background-image: radial-gradient(#9cb4b2 0.8px, transparent 0.8px);
+      background-size: 20px 20px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .phone-frame {
+      width: 100%; max-width: 440px; min-height: 100dvh;
+      box-shadow: 0 28px 60px -18px rgba(1, 57, 80, 0.34);
+    }
+    @media (min-width: 520px) {
+      .phone-frame {
+        height: calc(100vh - 2rem); min-height: 680px; margin: 1rem auto;
+        border-radius: 2rem; border: 7px solid #013950; overflow: hidden;
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp { from { transform: translateY(100%); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+    .animate-sheet { animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    .sejiwa-header-curve { position: relative; padding-bottom: 22px; }
+    .sejiwa-header-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #013950 0%, #285d66 56%, #3b827e 100%);
+      clip-path: ellipse(116% 88% at 50% 6%);
+    }
+    .sejiwa-header-rim { position: absolute; inset: 0; pointer-events: none; }
+
+    /* iPhone Floating Glass Dock (tanpa dot) */
+    .sejiwa-dock {
+      position: fixed; left: 12px; right: 12px; bottom: 10px; z-index: 30;
+      display: grid; gap: 6px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.76) 0%, rgba(209, 208, 152, 0.28) 55%, rgba(235, 243, 242, 0.78) 100%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow:
+        0 14px 34px -12px rgba(1, 57, 80, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        inset 0 -1px 0 rgba(210, 165, 110, 0.42);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 520px) {
+      .sejiwa-dock {
+        position: absolute; left: 14px; right: 14px; bottom: 14px;
+        padding: 6px;
+      }
+    }
+    .sejiwa-nav-btn {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 7px 4px; border-radius: 20px;
+      font-size: 10.5px; font-weight: 600; color: #013950;
+      background: rgba(255, 255, 255, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sejiwa-nav-btn svg {
+      width: 18px; height: 18px; stroke-width: 2;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sejiwa-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.68);
+      transform: translateY(-1px);
+    }
+    .sejiwa-nav-btn.is-active {
+      background: linear-gradient(145deg, rgba(1, 57, 80, 0.96) 0%, rgba(59, 130, 126, 0.94) 100%);
+      color: #d1d098;
+      font-weight: 700;
+      border-color: rgba(210, 165, 110, 0.78);
+      box-shadow:
+        0 8px 18px -6px rgba(1, 57, 80, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transform: translateY(-2px);
+    }
+    .sejiwa-nav-btn.is-active svg {
+      transform: scale(1.06);
+      filter: drop-shadow(0 1px 4px rgba(209, 208, 152, 0.4));
+    }
+  </style>
+</head>
+<body class="font-sans text-[#013950] antialiased flex items-center justify-center">
+  <div id="app" class="phone-frame bg-[#f3f6f5] flex flex-col relative">
+
+    <!-- LOGIN ADMIN -->
+    <section id="authView" class="flex-1 flex flex-col justify-between bg-gradient-to-b from-[#013950] via-[#285d66] to-[#3b827e] text-white overflow-y-auto no-scrollbar">
+      <div class="relative px-5 pt-6 pb-7 overflow-hidden">
+        <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-25" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <pattern id="loginBatikAdmin" width="64" height="64" patternUnits="userSpaceOnUse">
+              <circle cx="32" cy="32" r="21" fill="none" stroke="#d1d098" stroke-width="0.7" stroke-dasharray="3.5 2.5" />
+              <ellipse cx="16" cy="32" rx="12" ry="7" fill="none" stroke="#d2a56e" stroke-width="0.65" />
+              <ellipse cx="48" cy="32" rx="12" ry="7" fill="none" stroke="#d2a56e" stroke-width="0.65" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#loginBatikAdmin)" />
+        </svg>
+        <div class="relative">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#d1d098]/20 text-[#d1d098] border border-[#d2a56e]/55">RT 04 Jogja</span>
+            <span class="text-[10px] font-semibold text-[#d1d098]/90 tracking-wide">Portal Admin</span>
+          </div>
+          <h1 class="text-2xl font-extrabold tracking-tight mt-3 text-white">SEJIWA</h1>
+          <p class="text-xs font-semibold text-[#d1d098] mt-0.5">Sistem Jimpitan Warga</p>
+          <p class="text-xs text-white/90 mt-1 leading-relaxed">Kelola 70 warga, PIN 7 grup ronda, rekap, dan rekap kosong.</p>
+          <div class="mt-3.5 h-px w-full bg-gradient-to-r from-transparent via-[#d2a56e]/80 to-transparent"></div>
+        </div>
+      </div>
+      <div class="bg-white text-[#013950] rounded-t-3xl px-5 pt-6 pb-7 flex-1 shadow-2xl border-t border-[#d2a56e]/50 flex flex-col justify-between">
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label for="adminPinInput" class="block text-xs font-bold text-[#013950] mb-1.5">PIN Admin</label>
+            <div class="relative flex items-center">
+              <input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" required
+                placeholder="••••" oninput="clearAdminError()"
+                class="w-full pl-3.5 pr-14 py-3 rounded-xl border border-slate-200 text-base font-mono font-bold tracking-[0.45em] text-[#013950] focus:outline-none focus:ring-2 focus:ring-[#3b827e]" />
+              <button id="togglePinBtn" type="button" onclick="toggleAdminPin()"
+                class="absolute right-2 px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-[#013950] hover:bg-[#d1d098]/35 transition">Lihat</button>
+            </div>
+            <p id="adminError" class="hidden text-xs font-semibold text-[#b16253] mt-1.5">PIN Admin salah.</p>
+          </div>
+          <button id="adminLoginBtn" type="submit"
+            class="w-full py-3.5 rounded-xl bg-[#013950] hover:bg-[#3b827e] text-white text-sm font-extrabold shadow-md shadow-[#013950]/25 transition">
+            Masuk Admin
+          </button>
+          <div class="text-center pt-1">
+            <a href="./jimpitan.html" class="text-[11px] font-semibold text-slate-500 hover:text-[#013950]">← Kembali ke Halaman Ronda</a>
+          </div>
+        </form>
+        <footer class="pt-6 text-center text-[11px] text-slate-400">2027 © Sekawan | Powered by Caffeine</footer>
+      </div>
+    </section>
+
+    <!-- ADMIN SHELL -->
+    <div id="adminApp" class="hidden flex-1 flex flex-col min-h-0">
+      <header class="sejiwa-header-curve text-white px-4 pt-3.5 shrink-0 z-20 overflow-hidden">
+        <div class="sejiwa-header-bg"></div>
+        <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-20" style="clip-path: ellipse(116% 88% at 50% 6%);" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <pattern id="headerBatikAdmin" width="60" height="60" patternUnits="userSpaceOnUse">
+              <circle cx="30" cy="30" r="19" fill="none" stroke="#d1d098" stroke-width="0.72" stroke-dasharray="3 2.5" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#headerBatikAdmin)" />
+        </svg>
+        <svg class="sejiwa-header-rim w-full h-full" viewBox="0 0 440 96" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-40 72 Q220 104 480 72" fill="none" stroke="#d2a56e" stroke-width="1.4" opacity="0.7" />
+        </svg>
+        <div class="relative flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm font-extrabold tracking-wide">SEJIWA</h1>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#d1d098]/20 text-[#d1d098] border border-[#d2a56e]/55">Admin RT 04</span>
+            </div>
+            <p id="adminSyncText" class="text-[11px] text-white/90 mt-0.5 truncate">Sistem Jimpitan Warga • RT 04 Jogja</p>
+          </div>
+          <button type="button" onclick="logoutAdmin()"
+            class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-[#d2a56e]/55 text-[11px] font-bold text-[#d1d098] transition">Logout</button>
+        </div>
+      </header>
+
+      <main id="tabContent" class="flex-1 overflow-y-auto no-scrollbar px-3.5 py-2.5 pb-28 space-y-3"></main>
+
+      <!-- iPhone Glass Dock -->
+      <nav aria-label="Navigasi Admin" class="sejiwa-dock grid-cols-4">
+        <button id="navWarga" type="button" onclick="switchTab('warga')" class="sejiwa-nav-btn is-active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1m18 0v-1a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75M10 11a4 4 0 100-8 4 4 0 000 8z" />
+          </svg>
+          <span>Warga</span>
+        </button>
+        <button id="navGrup" type="button" onclick="switchTab('grup')" class="sejiwa-nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6zm7.4-3a7.4 7.4 0 01-.1 1.2l2 1.6a.5.5 0 01.1.6l-1.9 3.3a.5.5 0 01-.6.2l-2.4-1a7.6 7.6 0 01-2.1 1.2l-.4 2.5a.5.5 0 01-.5.4h-3.8a.5.5 0 01-.5-.4l-.4-2.5a7.6 7.6 0 01-2.1-1.2l-2.4 1a.5.5 0 01-.6-.2l-1.9-3.3a.5.5 0 01.1-.6l2-1.6A7.4 7.4 0 014.6 12c0-.4 0-.8.1-1.2l-2-1.6a.5.5 0 01-.1-.6l1.9-3.3a.5.5 0 01.6-.2l2.4 1a7.6 7.6 0 012.1-1.2l.4-2.5a.5.5 0 01.5-.4h3.8a.5.5 0 01.5.4l.4 2.5a7.6 7.6 0 012.1 1.2l2.4-1a.5.5 0 01.6.2l1.9 3.3a.5.5 0 01-.1.6l-2 1.6c.1.4.1.8.1 1.2z" />
+          </svg>
+          <span>Grup</span>
+        </button>
+        <button id="navRekap" type="button" onclick="switchTab('rekap')" class="sejiwa-nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13h4v8H3zM10 9h4v12h-4zM17 4h4v17h-4z" />
+          </svg>
+          <span>Rekap</span>
+        </button>
+        <button id="navKosong" type="button" onclick="switchTab('kosong')" class="sejiwa-nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+          <span>Kosong</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="pointer-events-none fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 w-[88%] max-w-[360px] z-50 opacity-0 translate-y-3 transition-all duration-300">
+      <div class="bg-[#013950] text-white text-xs font-medium px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 border border-[#d2a56e]/65">
+        <span class="w-4 h-4 rounded-full bg-[#d2a56e] text-[#013950] font-extrabold flex items-center justify-center text-[10px] shrink-0">✓</span>
+        <span id="toastText">Tersimpan</span>
+      </div>
+    </div>
+
+    <!-- Sheet: Warga -->
+    <div id="residentSheet" class="hidden fixed sm:absolute inset-0 bg-slate-950/45 backdrop-blur-[1px] z-40 flex items-end justify-center" onclick="closeResidentSheet(event)">
+      <div class="bg-white w-full max-w-[440px] rounded-t-3xl p-5 shadow-2xl animate-sheet" onclick="event.stopPropagation()">
+        <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-3"></div>
+        <h3 id="residentSheetTitle" class="text-sm font-extrabold text-[#013950] mb-3">Tambah Warga</h3>
+        <div class="space-y-3">
+          <div>
+            <label for="resHouse" class="block text-xs font-bold text-[#013950] mb-1">Nomor Rumah (opsional, sementara pakai no urut)</label>
+            <input id="resHouse" type="text" placeholder="Contoh: A-12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#3b827e]" />
+          </div>
+          <div>
+            <label for="resName" class="block text-xs font-bold text-[#013950] mb-1">Nama Kepala Keluarga</label>
+            <input id="resName" type="text" placeholder="Contoh: Bambang Hidayanto" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#3b827e]" />
+          </div>
+          <div>
+            <label for="resStatus" class="block text-xs font-bold text-[#013950] mb-1">Status Jimpitan</label>
+            <select id="resStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#d1d098]/25 text-sm font-bold text-[#013950]">
+              <option value="aktif">Aktif</option>
+              <option value="bulanan">Bulanan</option>
+            </select>
+          </div>
+          <p id="residentError" class="hidden text-xs font-semibold text-[#b16253]"></p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mt-4">
+          <button type="button" onclick="closeResidentSheet()" class="py-3 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Batal</button>
+          <button id="saveResidentBtn" type="button" onclick="saveResident()" class="py-3 rounded-xl bg-[#013950] hover:bg-[#3b827e] text-xs font-bold text-white transition">Simpan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sheet: Reset Siklus -->
+    <div id="resetSheet" class="hidden fixed sm:absolute inset-0 bg-slate-950/45 backdrop-blur-[1px] z-40 flex items-end justify-center" onclick="closeResetSheet(event)">
+      <div class="bg-white w-full max-w-[440px] rounded-t-3xl p-5 shadow-2xl animate-sheet" onclick="event.stopPropagation()">
+        <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-3"></div>
+        <h3 class="text-sm font-extrabold text-[#013950] mb-2">Reset Siklus Semua Grup</h3>
+        <div id="resetStep1">
+          <p class="text-xs text-slate-600 leading-relaxed mb-4">Semua catatan pengambilan (nominal &amp; kosong) dari 7 grup akan dihapus di server. Master warga &amp; PIN tetap aman.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="closeResetSheet()" class="py-3 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Batal</button>
+            <button type="button" onclick="goResetStep2()" class="py-3 rounded-xl bg-[#b16253] text-xs font-bold text-white">Lanjut</button>
+          </div>
+        </div>
+        <div id="resetStep2" class="hidden">
+          <label for="resetConfirmInput" class="block text-xs font-bold text-[#013950] mb-1">Ketik <code class="font-mono">RESET</code> untuk konfirmasi</label>
+          <input id="resetConfirmInput" type="text" placeholder="RESET" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono font-bold mb-2 focus:outline-none focus:ring-2 focus:ring-[#b16253]" />
+          <p id="resetError" class="hidden text-xs font-semibold text-[#b16253] mb-2">Ketik RESET dengan huruf kapital.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="backResetStep1()" class="py-3 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Kembali</button>
+            <button id="executeResetBtn" type="button" onclick="executeReset()" class="py-3 rounded-xl bg-[#b16253] text-xs font-bold text-white">Hapus Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxzh-2yCOvUTgsbcY5gQBYk5UhzGWZ8hLCm8TroKA_FthEoYP_B3TLsPTkyWR9kUG2s/exec';
+    const ADMIN_SESSION_KEY = 'sejiwa_admin_session_v1';
+    const ADMIN_CACHE_KEY = 'sejiwa_admin_cache_v1';
+    const DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+    const BULAN_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+    const state = {
+      loggedIn: false, adminPin: '', online: false, spreadsheetUrl: '',
+      tab: 'warga', searchWarga: '', filterStatusWarga: 'all',
+      filterGroupKosong: 'all', searchKosong: '', rekapDetailDay: null,
+      editingResidentId: null, visiblePins: {},
+      residents: [], groups: {}, recordsByDay: {}, tarif: 500,
+    };
+
+    const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    const fmtDdMmYyyy = (iso) => {
+      if (!iso) return '-';
+      const [y, m, d] = iso.split('-');
+      if (!y || !m || !d) return iso;
+      return `${String(d).padStart(2, '0')} - ${String(m).padStart(2, '0')} - ${y}`;
+    };
+    const fmtShortDate = (iso) => {
+      if (!iso) return '-';
+      const [, m, d] = iso.split('-');
+      return `${parseInt(d, 10)} ${BULAN_SHORT[parseInt(m, 10) - 1] || m}`;
+    };
+    const escapeHtml = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+    async function gasGet(params) {
+      const qs = new URLSearchParams(params).toString();
+      const res = await fetch(`${GAS_URL}?${qs}`, { method: 'GET' });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'Gagal memuat data server');
+      return json.data;
+    }
+
+    async function gasPost(payload) {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'Gagal menyimpan ke server');
+      return json;
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function clearAdminError() { document.getElementById('adminError').classList.add('hidden'); }
+    function toggleAdminPin() {
+      const inp = document.getElementById('adminPinInput');
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      document.getElementById('togglePinBtn').textContent = isPass ? 'Tutup' : 'Lihat';
+    }
+
+    function persistAdminCache() {
+      localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify({
+        spreadsheetUrl: state.spreadsheetUrl, tarif: state.tarif,
+        groups: state.groups, residents: state.residents, recordsByDay: state.recordsByDay,
+      }));
+    }
+
+    function saveAdminSession() {
+      if (!state.loggedIn) return;
+      localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
+        adminPin: state.adminPin, tab: state.tab, rekapDetailDay: state.rekapDetailDay, online: state.online,
+      }));
+    }
+
+    function applyBootstrapData(data) {
+      state.spreadsheetUrl = data.spreadsheetUrl || '';
+      state.tarif = Number(data.tarifDefault ?? state.tarif ?? 500);
+      state.groups = data.groups || {};
+      state.residents = (data.residents || []).map(r => ({ ...r, house: r.noRumah ? r.noRumah : `#${r.noUrut}` }));
+      const byDay = {};
+      DAYS.forEach(d => byDay[d] = []);
+      (data.records || []).forEach(rec => {
+        if (!byDay[rec.day]) byDay[rec.day] = [];
+        byDay[rec.day].push(rec);
+      });
+      state.recordsByDay = byDay;
+      persistAdminCache();
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      const btn = document.getElementById('adminLoginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menghubungkan...';
+      try {
+        const data = await gasGet({ action: 'bootstrap_admin', pin });
+        applyBootstrapData(data);
+        state.loggedIn = true;
+        state.adminPin = pin;
+        state.online = true;
+        saveAdminSession();
+        document.getElementById('adminPinInput').value = '';
+        render();
+        showToast('Terhubung ke Server');
+      } catch (err) {
+        document.getElementById('adminError').textContent = err.message || 'Gagal masuk Admin';
+        document.getElementById('adminError').classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk Admin';
+      }
+    }
+
+    async function restoreAdminSessionIfExists() {
+      let meta = null;
+      try {
+        const raw = localStorage.getItem(ADMIN_SESSION_KEY);
+        if (raw) meta = JSON.parse(raw);
+      } catch (_) {}
+      if (!meta || !meta.adminPin) return;
+
+      let cached = null;
+      try {
+        const rawCache = localStorage.getItem(ADMIN_CACHE_KEY);
+        if (rawCache) cached = JSON.parse(rawCache);
+      } catch (_) {}
+
+      state.loggedIn = true;
+      state.adminPin = meta.adminPin;
+      state.tab = meta.tab || 'warga';
+      state.rekapDetailDay = meta.rekapDetailDay || null;
+      state.online = Boolean(meta.online);
+      if (cached) {
+        state.spreadsheetUrl = cached.spreadsheetUrl || '';
+        state.tarif = Number(cached.tarif ?? 500);
+        state.groups = cached.groups || {};
+        state.residents = cached.residents || [];
+        state.recordsByDay = cached.recordsByDay || {};
+      }
+      render();
+
+      try {
+        const data = await gasGet({ action: 'bootstrap_admin', pin: state.adminPin });
+        applyBootstrapData(data);
+        state.online = true;
+        saveAdminSession();
+        render();
+      } catch (_) {
+        state.online = false;
+        render();
+      }
+    }
+
+    function logoutAdmin() {
+      localStorage.removeItem(ADMIN_SESSION_KEY);
+      state.loggedIn = false;
+      state.adminPin = '';
+      state.visiblePins = {};
+      state.rekapDetailDay = null;
+      render();
+      showToast('Logout admin berhasil');
+    }
+
+    function switchTab(tab) { state.tab = tab; state.rekapDetailDay = null; saveAdminSession(); render(); }
+
+    function renderWarga() {
+      const q = state.searchWarga.trim().toLowerCase();
+      const filtered = state.residents.filter(r => {
+        if (state.filterStatusWarga !== 'all' && r.status !== state.filterStatusWarga) return false;
+        return !q || r.name.toLowerCase().includes(q) || String(r.house).toLowerCase().includes(q);
+      });
+      const aktif = state.residents.filter(r => r.status === 'aktif').length;
+      const bulanan = state.residents.filter(r => r.status === 'bulanan').length;
+
+      return `
+        <section class="grid grid-cols-3 gap-2">
+          <div class="bg-white rounded-2xl p-3 border border-slate-200/80"><p class="text-[10px] font-bold uppercase text-slate-400">Total</p><p class="text-lg font-extrabold text-[#013950]">${state.residents.length}</p></div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200/80"><p class="text-[10px] font-bold uppercase text-slate-400">Aktif</p><p class="text-lg font-extrabold text-[#3b827e]">${aktif}</p></div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200/80"><p class="text-[10px] font-bold uppercase text-slate-400">Bulanan</p><p class="text-lg font-extrabold text-[#b16253]">${bulanan}</p></div>
+        </section>
+        <section class="bg-white rounded-2xl p-3 border border-slate-200/80 space-y-2.5">
+          <div class="flex gap-2">
+            <input type="search" value="${escapeHtml(state.searchWarga)}" oninput="state.searchWarga=this.value;render();" placeholder="Cari nama / no..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            <select onchange="state.filterStatusWarga=this.value;render();" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-[#d1d098]/25 text-xs font-bold text-[#013950]">
+              <option value="all" ${state.filterStatusWarga==='all'?'selected':''}>Semua</option>
+              <option value="aktif" ${state.filterStatusWarga==='aktif'?'selected':''}>Aktif</option>
+              <option value="bulanan" ${state.filterStatusWarga==='bulanan'?'selected':''}>Bulanan</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            ${state.spreadsheetUrl ? `<a href="${escapeHtml(state.spreadsheetUrl)}" target="_blank" rel="noopener" class="flex-1 py-2 text-center rounded-xl border border-slate-200 text-xs font-bold text-[#013950]">Buka Sheet</a>` : ''}
+            <button type="button" onclick="openResidentSheet(null)" class="flex-1 py-2 rounded-xl bg-[#013950] hover:bg-[#3b827e] text-xs font-bold text-white transition">+ Tambah Warga</button>
+          </div>
+        </section>
+        <section class="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-100">
+          ${filtered.map(r => `
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <span class="font-mono font-extrabold text-[#3b827e] mr-1.5">${escapeHtml(r.house)}</span>
+                <span class="font-semibold text-[#013950]">${escapeHtml(r.name)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status==='aktif'?'bg-[#3b827e]/15 text-[#013950]':'bg-[#d1d098] text-[#013950]'}">${r.status==='aktif'?'Aktif':'Bulanan'}</span>
+                <button type="button" onclick="openResidentSheet('${r.id}')" class="px-2 py-1 rounded-lg border border-slate-200 text-[10px] font-bold text-[#013950]">Edit</button>
+              </div>
+            </div>`).join('')}
+        </section>`;
+    }
+
+    function renderGrup() {
+      return `
+        <section class="bg-white rounded-2xl p-3.5 border border-slate-200/80 flex items-center justify-between gap-2">
+          <div><p class="text-xs font-extrabold text-[#013950]">Tarif Default</p><p class="text-[11px] text-slate-500">Tersimpan di server</p></div>
+          <div class="flex items-center gap-1.5">
+            <input id="tarifInput" type="number" min="0" step="100" value="${state.tarif}" class="w-24 px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-right text-[#013950]" />
+            <button type="button" onclick="saveTarif()" class="px-3 py-1.5 rounded-xl bg-[#013950] hover:bg-[#3b827e] text-xs font-bold text-white transition">Simpan</button>
+          </div>
+        </section>
+        <section class="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-100">
+          ${DAYS.map(day => {
+            const shown = !!state.visiblePins[day];
+            const pin = (state.groups[day] && state.groups[day].pin) || '';
+            return `
+              <div class="px-3.5 py-3 flex items-center justify-between gap-2 text-xs">
+                <span class="font-extrabold text-[#013950]">Group ${day}</span>
+                <div class="flex items-center gap-1.5">
+                  <input type="text" maxlength="8" data-pin="${day}" value="${escapeHtml(shown ? pin : '••••')}" ${shown ? '' : 'disabled'}
+                    class="w-20 px-2 py-1 rounded-lg border border-slate-200 font-mono text-center font-bold ${shown ? 'bg-white text-[#013950]' : 'bg-slate-50 text-slate-400'}" />
+                  <button type="button" onclick="state.visiblePins['${day}']=!state.visiblePins['${day}'];render();" class="px-2.5 py-1 rounded-lg border border-slate-200 text-[11px] font-bold text-[#013950]">${shown ? 'Tutup' : 'Lihat'}</button>
+                  <button type="button" onclick="saveGroupPin('${day}')" class="px-2.5 py-1 rounded-lg bg-[#013950] hover:bg-[#3b827e] text-white text-[11px] font-bold transition">Simpan</button>
+                </div>
+              </div>`;
+          }).join('')}
+        </section>`;
+    }
+
+    function renderRekap() {
+      const resMap = new Map(state.residents.map(r => [r.id, r]));
+      if (state.rekapDetailDay) {
+        const day = state.rekapDetailDay;
+        const recs = (state.recordsByDay[day] || []).sort((a, b) => b.date.localeCompare(a.date));
+        return `
+          <section class="bg-white rounded-2xl p-3.5 border border-slate-200/80 flex items-center justify-between gap-2">
+            <div><p class="text-xs font-extrabold text-[#013950]">Detail Group ${day}</p><p class="text-[11px] text-slate-500">Nominal &amp; status kosong</p></div>
+            <button type="button" onclick="state.rekapDetailDay=null;saveAdminSession();render();" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-[#013950]">← Kembali</button>
+          </section>
+          <section class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-[#013950]"><th class="py-2.5 px-3">Tanggal</th><th class="py-2.5 px-3">Warga</th><th class="py-2.5 px-3 text-right">Status</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${recs.length ? recs.map(rec => {
+                  const r = resMap.get(rec.residentId) || { house: '-', name: rec.residentId };
+                  const isAmbil = rec.status === 'ambil';
+                  return `
+                    <tr>
+                      <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${fmtDdMmYyyy(rec.date)}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap"><span class="font-mono font-bold text-[#3b827e] mr-1">${escapeHtml(r.house)}</span>${escapeHtml(r.name)}</td>
+                      <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                        <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${isAmbil?'bg-[#3b827e]/15 text-[#013950]':'bg-[#b16253]/15 text-[#b16253]'}">${isAmbil ? fmtRp(rec.amount) : 'Kosong'}</span>
+                      </td>
+                    </tr>`;
+                }).join('') : `<tr><td colspan="3" class="py-8 text-center text-slate-400">Belum ada catatan.</td></tr>`}
+              </tbody>
+            </table>
+          </section>`;
+      }
+
+      let grandTotal = 0;
+      const rows = DAYS.map(day => {
+        let ambil = 0, kosong = 0, total = 0, lastDate = '';
+        (state.recordsByDay[day] || []).forEach(rec => {
+          if (rec.status === 'ambil') { ambil++; total += Number(rec.amount || 0); if (!lastDate || rec.date > lastDate) lastDate = rec.date; }
+          else if (rec.status === 'kosong') kosong++;
+        });
+        grandTotal += total;
+        return { day, ambil, kosong, total, lastDate };
+      });
+
+      return `
+        <section class="bg-white rounded-2xl p-4 border border-slate-200/80 flex items-center justify-between gap-2">
+          <div><p class="text-[10px] font-bold uppercase text-slate-400">Total Siklus 7 Grup</p><p class="text-xl font-extrabold text-[#013950]">${fmtRp(grandTotal)}</p></div>
+          <button type="button" onclick="openResetSheet()" class="px-3 py-2 rounded-xl bg-[#b16253] text-white text-xs font-bold">Reset Siklus</button>
+        </section>
+        <section class="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-100">
+          ${rows.map(r => `
+            <button type="button" onclick="state.rekapDetailDay='${r.day}';saveAdminSession();render();" class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-xs text-left hover:bg-[#d1d098]/25 transition">
+              <div><p class="font-extrabold text-[#013950]">Group ${r.day}</p><p class="text-[11px] text-slate-500">${r.ambil} ambil • <span class="text-[#b16253] font-semibold">${r.kosong} kosong</span> • ${r.lastDate ? fmtShortDate(r.lastDate) : '-'}</p></div>
+              <div class="text-right"><span class="font-extrabold text-[#013950]">${fmtRp(r.total)}</span><p class="text-[10px] text-[#3b827e] font-bold">Detail →</p></div>
+            </button>`).join('')}
+        </section>`;
+    }
+
+    function renderKosong() {
+      const resMap = new Map(state.residents.map(r => [r.id, r]));
+      const grouped = new Map();
+      DAYS.forEach(day => {
+        if (state.filterGroupKosong !== 'all' && state.filterGroupKosong !== day) return;
+        (state.recordsByDay[day] || []).forEach(rec => {
+          if (rec.status !== 'kosong') return;
+          const res = resMap.get(rec.residentId);
+          if (!res) return;
+          if (!grouped.has(res.id)) grouped.set(res.id, { house: res.house, name: res.name, dates: new Set() });
+          grouped.get(res.id).dates.add(rec.date);
+        });
+      });
+      const q = state.searchKosong.trim().toLowerCase();
+      const items = Array.from(grouped.values())
+        .map(it => ({ ...it, count: it.dates.size, datesSorted: Array.from(it.dates).sort() }))
+        .filter(it => !q || it.name.toLowerCase().includes(q) || String(it.house).toLowerCase().includes(q))
+        .sort((a, b) => b.count - a.count);
+
+      return `
+        <section class="bg-white rounded-2xl p-3 border border-slate-200/80 flex gap-2">
+          <select onchange="state.filterGroupKosong=this.value;render();" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-[#d1d098]/25 text-xs font-bold text-[#013950]">
+            <option value="all" ${state.filterGroupKosong==='all'?'selected':''}>Semua Grup</option>
+            ${DAYS.map(d => `<option value="${d}" ${state.filterGroupKosong===d?'selected':''}>Group ${d}</option>`).join('')}
+          </select>
+          <input type="search" value="${escapeHtml(state.searchKosong)}" oninput="state.searchKosong=this.value;render();" placeholder="Cari nama / no..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+        </section>
+        <section class="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-100">
+          ${items.length ? items.map(it => `
+            <div class="px-3.5 py-3 ${it.count > 3 ? 'bg-[#d1d098]/30' : ''}">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-extrabold text-[#013950]"><span class="font-mono text-[#3b827e] mr-1">${escapeHtml(it.house)}</span>${escapeHtml(it.name)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${it.count > 3 ? 'bg-[#b16253]/20 text-[#b16253]' : 'bg-[#d2a56e]/35 text-[#013950]'}">${it.count}x</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">${escapeHtml(it.datesSorted.map(fmtDdMmYyyy).join(', '))}</p>
+            </div>`).join('') : `<div class="p-8 text-center text-xs text-slate-400">Tidak ada warga kosong.</div>`}
+        </section>`;
+    }
+
+    async function saveTarif() {
+      const tarif = Math.max(0, Number(document.getElementById('tarifInput').value || 0));
+      try {
+        await gasPost({ action: 'save_tarif', adminPin: state.adminPin, tarif });
+        state.tarif = tarif;
+        persistAdminCache();
+        showToast('Tarif tersimpan ke Server');
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function saveGroupPin(day) {
+      if (!state.visiblePins[day]) { state.visiblePins[day] = true; render(); return; }
+      const pin = (document.querySelector(`[data-pin="${day}"]`).value || '').trim();
+      if (pin.length < 4) { showToast('PIN minimal 4 karakter'); return; }
+      try {
+        await gasPost({ action: 'save_group_pin', adminPin: state.adminPin, day, pin });
+        state.groups[day] = { ...(state.groups[day] || {}), pin };
+        persistAdminCache();
+        showToast(`PIN Group ${day} disimpan`);
+      } catch (e) { showToast(e.message); }
+    }
+
+    function openResidentSheet(id) {
+      state.editingResidentId = id;
+      const res = id ? state.residents.find(r => r.id === id) : null;
+      document.getElementById('residentSheetTitle').textContent = id ? 'Edit Warga' : 'Tambah Warga';
+      document.getElementById('resHouse').value = res ? (res.noRumah || '') : '';
+      document.getElementById('resName').value = res ? res.name : '';
+      document.getElementById('resStatus').value = res ? res.status : 'aktif';
+      document.getElementById('residentError').classList.add('hidden');
+      document.getElementById('residentSheet').classList.remove('hidden');
+    }
+    function closeResidentSheet(e) { if (!e || e.target.id === 'residentSheet') document.getElementById('residentSheet').classList.add('hidden'); }
+
+    async function saveResident() {
+      const noRumah = document.getElementById('resHouse').value.trim();
+      const name = document.getElementById('resName').value.trim();
+      const status = document.getElementById('resStatus').value;
+      if (!name) {
+        const err = document.getElementById('residentError');
+        err.textContent = 'Nama wajib diisi.';
+        err.classList.remove('hidden');
+        return;
+      }
+      const btn = document.getElementById('saveResidentBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        await gasPost({
+          action: 'save_resident', adminPin: state.adminPin,
+          id: state.editingResidentId || '', noRumah, name, status,
+        });
+        const data = await gasGet({ action: 'bootstrap_admin', pin: state.adminPin });
+        applyBootstrapData(data);
+        state.online = true;
+        document.getElementById('residentSheet').classList.add('hidden');
+        render();
+        showToast('Data warga tersimpan ke Server');
+      } catch (e) { showToast(e.message); }
+      finally { btn.disabled = false; btn.textContent = 'Simpan'; }
+    }
+
+    function openResetSheet() {
+      document.getElementById('resetStep1').classList.remove('hidden');
+      document.getElementById('resetStep2').classList.add('hidden');
+      document.getElementById('resetConfirmInput').value = '';
+      document.getElementById('resetError').classList.add('hidden');
+      document.getElementById('resetSheet').classList.remove('hidden');
+    }
+    function closeResetSheet(e) { if (!e || e.target.id === 'resetSheet') document.getElementById('resetSheet').classList.add('hidden'); }
+    function goResetStep2() { document.getElementById('resetStep1').classList.add('hidden'); document.getElementById('resetStep2').classList.remove('hidden'); }
+    function backResetStep1() { document.getElementById('resetStep2').classList.add('hidden'); document.getElementById('resetStep1').classList.remove('hidden'); }
+
+    async function executeReset() {
+      if (document.getElementById('resetConfirmInput').value.trim() !== 'RESET') {
+        document.getElementById('resetError').classList.remove('hidden');
+        return;
+      }
+      const btn = document.getElementById('executeResetBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menghapus...';
+      try {
+        await gasPost({ action: 'reset_cycle', adminPin: state.adminPin });
+        DAYS.forEach(d => state.recordsByDay[d] = []);
+        persistAdminCache();
+        document.getElementById('resetSheet').classList.add('hidden');
+        render();
+        showToast('Siklus 7 grup direset');
+      } catch (e) { showToast(e.message); }
+      finally { btn.disabled = false; btn.textContent = 'Hapus Data'; }
+    }
+
+    function render() {
+      document.getElementById('authView').classList.toggle('hidden', state.loggedIn);
+      document.getElementById('adminApp').classList.toggle('hidden', !state.loggedIn);
+      if (!state.loggedIn) return;
+      document.getElementById('adminSyncText').textContent = state.online
+        ? 'Terhubung ke Server • RT 04 Jogja'
+        : 'Mode Offline • RT 04 Jogja';
+      ['warga', 'grup', 'rekap', 'kosong'].forEach(k => {
+        document.getElementById('nav' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('is-active', k === state.tab);
+      });
+      const body = document.getElementById('tabContent');
+      if (state.tab === 'warga') body.innerHTML = renderWarga();
+      else if (state.tab === 'grup') body.innerHTML = renderGrup();
+      else if (state.tab === 'rekap') body.innerHTML = renderRekap();
+      else body.innerHTML = renderKosong();
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+
+    restoreAdminSessionIfExists();
+  </script>
+</body>
+</html>
