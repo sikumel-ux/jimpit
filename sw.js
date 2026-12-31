@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sejiwa-pwa-v1';
+const CACHE_NAME = 'sejiwa-pwa-v2';
 const APP_SHELL = [
   './index.html',
   './admin/index.html',
