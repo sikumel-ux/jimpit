@@ -1,0 +1,24 @@
+{
+  "name": "SEJIWA — Sistem Jimpitan Warga",
+  "short_name": "SEJIWA",
+  "description": "Aplikasi pencatatan dan rekap jimpitan.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#041f16",
+  "theme_color": "#05261b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2305261b'/%3E%3Ccircle cx='96' cy='96' r='64' fill='none' stroke='%23f5d78e' stroke-width='5' stroke-dasharray='8 6'/%3E%3Ctext x='96' y='118' font-family='sans-serif' font-size='76' font-weight='800' text-anchor='middle' fill='%23f5d78e'%3ES%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2305261b'/%3E%3Ccircle cx='256' cy='256' r='170' fill='none' stroke='%23f5d78e' stroke-width='12' stroke-dasharray='20 14'/%3E%3Ctext x='256' y='316' font-family='sans-serif' font-size='210' font-weight='800' text-anchor='middle' fill='%23f5d78e'%3ES%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
