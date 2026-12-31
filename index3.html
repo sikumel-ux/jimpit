@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEJIWA — Sistem Jimpitan Warga RT 04 Jogja</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #e6eee9;
+      background-image: radial-gradient(#b4c6ba 0.8px, transparent 0.8px);
+      background-size: 20px 20px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      box-shadow: 0 28px 60px -18px rgba(5, 38, 27, 0.30);
+    }
+    @media (min-width: 520px) {
+      .phone-frame {
+        height: calc(100vh - 2rem);
+        min-height: 680px;
+        margin: 1rem auto;
+        border-radius: 2rem;
+        border: 7px solid #05261b;
+        overflow: hidden;
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-sheet {
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-900 antialiased flex items-center justify-center">
+
+  <!-- Phone Frame -->
+  <div id="app" class="phone-frame bg-[#f6f8f7] flex flex-col relative">
+
+    <!-- =================================================================== -->
+    <!-- LOGIN SCREEN (Strictly Isolated: No Other Groups/Totals/PINs Shown) -->
+    <!-- =================================================================== -->
+    <section id="loginScreen" class="flex-1 flex flex-col justify-between bg-gradient-to-b from-[#041f16] via-[#073b29] to-[#f4f7f5] text-white overflow-y-auto no-scrollbar">
+      <div class="relative px-5 pt-6 pb-7 overflow-hidden">
+        <!-- Artistic Layered SVG Batik Kawung & Parang Filigree Frame -->
+        <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <pattern id="loginBatikFiligree" width="64" height="64" patternUnits="userSpaceOnUse">
+              <circle cx="32" cy="32" r="21" fill="none" stroke="#f5d78e" stroke-width="0.7" stroke-dasharray="3.5 2.5" />
+              <ellipse cx="16" cy="32" rx="12" ry="7" fill="none" stroke="#a7f3d0" stroke-width="0.65" />
+              <ellipse cx="48" cy="32" rx="12" ry="7" fill="none" stroke="#a7f3d0" stroke-width="0.65" />
+              <ellipse cx="32" cy="16" rx="7" ry="12" fill="none" stroke="#f5d78e" stroke-width="0.65" />
+              <ellipse cx="32" cy="48" rx="7" ry="12" fill="none" stroke="#f5d78e" stroke-width="0.65" />
+              <path d="M0 64 Q16 48 32 64 T64 64" fill="none" stroke="#e9c46a" stroke-width="0.6" opacity="0.75" />
+              <circle cx="32" cy="32" r="2.2" fill="#f5d78e" opacity="0.7" />
+            </pattern>
+            <radialGradient id="loginGlow" cx="78%" cy="18%" r="65%">
+              <stop offset="0%" stop-color="#f5d78e" stop-opacity="0.22" />
+              <stop offset="55%" stop-color="#0a543a" stop-opacity="0.1" />
+              <stop offset="100%" stop-color="#031a12" stop-opacity="0.82" />
+            </radialGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#loginBatikFiligree)" />
+          <rect width="100%" height="100%" fill="url(#loginGlow)" />
+          <!-- Ornamental Corner Filigree -->
+          <path d="M10 38 V18 A8 8 0 0 1 18 10 H38" fill="none" stroke="#f5d78e" stroke-width="1.2" opacity="0.75" />
+          <path d="M410 38 V18 A8 8 0 0 0 402 10 H382" fill="none" stroke="#f5d78e" stroke-width="1.2" opacity="0.75" />
+          <circle cx="368" cy="42" r="56" fill="none" stroke="#f5d78e" stroke-width="0.75" opacity="0.32" />
+        </svg>
+
+        <div class="relative">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-300/15 text-amber-200 border border-amber-300/40">
+              RT 04 Jogja
+            </span>
+            <span class="text-[10px] font-semibold text-amber-200/85 tracking-wide">Jadwal Ronda</span>
+          </div>
+          <h1 class="text-2xl font-extrabold tracking-tight mt-3 text-white">SEJIWA</h1>
+          <p class="text-xs font-semibold text-amber-200/95 mt-0.5">Sistem Jimpitan Warga</p>
+          <p class="text-xs text-emerald-100/90 mt-1 leading-relaxed">
+            Masuk sesuai jadwal ronda dan PIN 4 digit.
+          </p>
+          <div class="mt-3.5 h-px w-full bg-gradient-to-r from-transparent via-amber-300/55 to-transparent"></div>
+        </div>
+      </div>
+
+      <div class="bg-white text-slate-900 rounded-t-3xl px-5 pt-6 pb-7 flex-1 shadow-2xl border-t border-amber-300/30 flex flex-col justify-between">
+        <form onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label for="loginGroupSelect" class="block text-xs font-bold text-slate-700 mb-1.5">Jadwal Group Ronda</label>
+            <select id="loginGroupSelect" onchange="clearLoginError()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0b4f36]">
+              <option value="senin" selected>Senin</option>
+              <option value="selasa">Selasa</option>
+              <option value="rabu">Rabu</option>
+              <option value="kamis">Kamis</option>
+              <option value="jumat">Jumat</option>
+              <option value="sabtu">Sabtu</option>
+              <option value="minggu">Minggu</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="loginPinInput" class="block text-xs font-bold text-slate-700 mb-1.5">PIN Jadwal</label>
+            <div class="relative flex items-center">
+              <input id="loginPinInput" type="password" inputmode="numeric" maxlength="4" required
+                placeholder="••••" oninput="clearLoginError()"
+                class="w-full pl-3.5 pr-12 py-3 rounded-xl border border-slate-200 text-base font-mono font-bold tracking-[0.45em] text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0b4f36]" />
+              <button id="togglePinBtn" type="button" onclick="togglePinVisibility()" aria-label="Tampilkan atau sembunyikan PIN" aria-pressed="false"
+                class="absolute right-2 p-2 rounded-lg text-slate-500 hover:text-[#0b4f36] hover:bg-emerald-50 transition">
+                <!-- Eye (shown when PIN is hidden) -->
+                <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <!-- Eye-Off (shown when PIN is visible) -->
+                <svg id="eyeOffIcon" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                </svg>
+              </button>
+            </div>
+            <p id="loginError" class="hidden text-xs font-semibold text-red-600 mt-1.5">PIN tidak sesuai untuk jadwal ini.</p>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3.5 rounded-xl bg-[#0b4f36] hover:bg-[#062e20] active:scale-[0.99] text-white text-sm font-extrabold shadow-md shadow-[#0b4f36]/20 transition">
+            Masuk Jadwal
+          </button>
+        </form>
+
+        <footer class="pt-6 text-center text-[11px] text-slate-400">
+          2027 © Sekawan | Powered by Caffeine
+        </footer>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- AUTHENTICATED SCHEDULE SHELL                                        -->
+    <!-- =================================================================== -->
+    <div id="appShell" class="hidden flex-1 flex flex-col min-h-0">
+
+      <!-- Artistic Layered SVG Batik-Modern Header -->
+      <header class="relative bg-gradient-to-br from-[#041f16] via-[#08442f] to-[#0d6b4a] text-white px-4 pt-3.5 pb-3 shrink-0 z-20 overflow-hidden border-b border-amber-300/35">
+        <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-25" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <pattern id="headerBatikFiligree" width="60" height="60" patternUnits="userSpaceOnUse">
+              <circle cx="30" cy="30" r="19" fill="none" stroke="#f5d78e" stroke-width="0.72" stroke-dasharray="3 2.5" />
+              <ellipse cx="15" cy="30" rx="11" ry="6.5" fill="none" stroke="#a7f3d0" stroke-width="0.65" />
+              <ellipse cx="45" cy="30" rx="11" ry="6.5" fill="none" stroke="#a7f3d0" stroke-width="0.65" />
+              <ellipse cx="30" cy="15" rx="6.5" ry="11" fill="none" stroke="#f5d78e" stroke-width="0.65" />
+              <ellipse cx="30" cy="45" rx="6.5" ry="11" fill="none" stroke="#f5d78e" stroke-width="0.65" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#headerBatikFiligree)" />
+          <path d="M0 28 A28 28 0 0 0 28 0" fill="none" stroke="#f5d78e" stroke-width="1.1" opacity="0.65" />
+          <circle cx="375" cy="14" r="46" fill="none" stroke="#f5d78e" stroke-width="0.7" opacity="0.3" />
+        </svg>
+
+        <div class="relative flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-sm font-extrabold tracking-wide">SEJIWA</h1>
+              <span id="activeGroupBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-300/15 text-amber-200 border border-amber-300/40">
+                Group Senin
+              </span>
+            </div>
+            <p id="activeScheduleText" class="text-[11px] text-emerald-100/90 mt-0.5 truncate">
+              Sistem Jimpitan Warga • RT 04 Jogja
+            </p>
+          </div>
+
+          <button type="button" onclick="logoutGroup()"
+            class="px-3 py-1.5 rounded-xl bg-white/12 hover:bg-white/20 border border-amber-300/35 text-[11px] font-bold text-amber-100 shrink-0 transition">
+            Logout
+          </button>
+        </div>
+
+        <div class="relative mt-2.5 h-px w-full bg-gradient-to-r from-transparent via-amber-300/50 to-transparent"></div>
+      </header>
+
+      <!-- Main Tab Body -->
+      <main id="tabContent" class="flex-1 overflow-y-auto no-scrollbar px-3.5 py-3.5 pb-24 space-y-3"></main>
+
+      <!-- 3 Bottom-Navigation Tabs: Rekap | History | Ambil -->
+      <nav class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2 grid grid-cols-3 gap-1.5 z-20">
+        <button id="navRekap" type="button" onclick="switchTab('rekap')"
+          class="py-2 rounded-xl text-xs font-extrabold transition bg-[#0b4f36] text-white">
+          Rekap
+        </button>
+        <button id="navHistory" type="button" onclick="switchTab('history')"
+          class="py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+          History
+        </button>
+        <button id="navAmbil" type="button" onclick="switchTab('ambil')"
+          class="py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+          Ambil
+        </button>
+      </nav>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="pointer-events-none fixed sm:absolute bottom-20 left-1/2 -translate-x-1/2 w-[88%] max-w-[360px] z-50 opacity-0 translate-y-3 transition-all duration-300">
+      <div class="bg-[#05261b] text-white text-xs font-medium px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 border border-amber-300/35">
+        <span class="w-4 h-4 rounded-full bg-amber-300 text-[#05261b] font-extrabold flex items-center justify-center text-[10px] shrink-0">✓</span>
+        <span id="toastText">Tersimpan</span>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: Catat / Koreksi Jimpitan -->
+    <div id="recordSheet" class="hidden fixed sm:absolute inset-0 bg-slate-950/45 backdrop-blur-[1px] z-40 flex items-end justify-center" onclick="closeRecordSheet(event)">
+      <div class="bg-white w-full max-w-[440px] rounded-t-3xl p-5 shadow-2xl animate-sheet" onclick="event.stopPropagation()">
+        <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-3"></div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div id="recordTitle" class="text-sm font-extrabold text-slate-900 truncate">A-01 | Bpk. Slamet</div>
+          <span id="recordTag" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-[#0b4f36] shrink-0">Catat</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mb-3">
+          <button type="button" data-amt="2000" onclick="pickRecordPreset(2000)" class="rec-preset py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">Rp2.000</button>
+          <button type="button" data-amt="5000" onclick="pickRecordPreset(5000)" class="rec-preset py-2.5 rounded-xl border-2 border-[#0b4f36] bg-emerald-50 text-xs font-extrabold text-[#0b4f36]">Rp5.000</button>
+          <button type="button" data-amt="10000" onclick="pickRecordPreset(10000)" class="rec-preset py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">Rp10.000</button>
+          <button type="button" data-amt="0" onclick="pickRecordPreset(0)" class="rec-preset py-2.5 rounded-xl border border-red-200 bg-red-50 text-xs font-bold text-[#dc2626]">Kosong</button>
+        </div>
+
+        <input id="recordCustomNominal" type="number" min="0" step="500" value="5000"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-900 mb-3 focus:outline-none focus:ring-2 focus:ring-[#0b4f36]"
+          placeholder="Nominal (Rp)" />
+
+        <div id="recordReasonWrap" class="hidden mb-3">
+          <label for="recordReasonInput" class="block text-[11px] font-bold text-amber-900 mb-1">Alasan Koreksi (Wajib)</label>
+          <input id="recordReasonInput" type="text" placeholder="Mis. Salah input nominal / kaleng belum terambil"
+            class="w-full px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50/50 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <p id="recordReasonError" class="hidden text-[11px] font-semibold text-red-600 mt-1">Alasan koreksi wajib diisi.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="closeRecordSheet()" class="py-3 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Batal</button>
+          <button type="button" onclick="confirmRecordSheet()" class="py-3 rounded-xl bg-[#0b4f36] hover:bg-[#062e20] text-xs font-bold text-white">Simpan &amp; Kunci</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =====================================================================
+    // GROUP CONFIG & PIN ISOLATION (jimpitan_v2_<groupId>)
+    // =====================================================================
+    const GROUPS = {
+      senin:  { id: 'senin',  label: 'Group Senin',  pin: '1111', storageKey: 'jimpitan_v2_senin',  nextDate: '2026-12-22' },
+      selasa: { id: 'selasa', label: 'Group Selasa', pin: '2222', storageKey: 'jimpitan_v2_selasa', nextDate: '2026-12-29' },
+      rabu:   { id: 'rabu',   label: 'Group Rabu',   pin: '3333', storageKey: 'jimpitan_v2_rabu',   nextDate: '2026-12-30' },
+      kamis:  { id: 'kamis',  label: 'Group Kamis',  pin: '4444', storageKey: 'jimpitan_v2_kamis',  nextDate: '2026-12-31' },
+      jumat:  { id: 'jumat',  label: 'Group Jumat',  pin: '5555', storageKey: 'jimpitan_v2_jumat',  nextDate: '2027-01-01' },
+      sabtu:  { id: 'sabtu',  label: 'Group Sabtu',  pin: '6666', storageKey: 'jimpitan_v2_sabtu',  nextDate: '2027-01-02' },
+      minggu: { id: 'minggu', label: 'Group Minggu', pin: '7777', storageKey: 'jimpitan_v2_minggu', nextDate: '2027-01-03' },
+    };
+
+    const MALE_NAMES = [
+      'Bpk. Slamet', 'Bpk. Bambang', 'Bpk. Hendro', 'Bpk. Darman', 'Bpk. Wahyu',
+      'Bpk. Joko', 'Bpk. Agus', 'Bpk. Rahmat', 'Bpk. Sutrisno', 'Bpk. Budi',
+      'Bpk. Dedi', 'Bpk. Fajar', 'Bpk. Yanto', 'Bpk. Sugeng', 'Bpk. Heru',
+      'Bpk. Kardiman', 'Bpk. Anton', 'Bpk. Ridwan', 'Bpk. Taufik', 'Bpk. Eko',
+      'Bpk. Hariyanto', 'Bpk. Mulyadi', 'Bpk. Gunawan', 'Bpk. Arifin', 'Bpk. Supriyadi',
+      'Bpk. Teguh', 'Bpk. Surya', 'Bpk. Lukman', 'Bpk. Dwi', 'Bpk. Hadi',
+      'Bpk. Karno', 'Bpk. Zainal', 'Bpk. Samsul', 'Bpk. Nanang', 'Bpk. Wawan',
+      'Bpk. Parman', 'Bpk. Kusumo', 'Bpk. Indra', 'Bpk. Roni', 'Bpk. Priyo',
+      'Bpk. Hasan', 'Bpk. Umar', 'Bpk. Junaidi', 'Bpk. Darwis', 'Bpk. Basuki',
+      'Bpk. Imam', 'Bpk. Sukardi', 'Bpk. Yusuf', 'Bpk. Herman', 'Bpk. Salim',
+      'Bpk. Rudi', 'Bpk. Solihin', 'Bpk. Yulianto', 'Bpk. Nurcholis', 'Bpk. Setyo',
+      'Bpk. Ghozali', 'Bpk. Adit', 'Bpk. Wagiman', 'Bpk. Mukhlis', 'Bpk. Haryono',
+      'Bpk. Bahar', 'Bpk. Rohman', 'Bpk. Darto', 'Bpk. Endro', 'Bpk. Tulus',
+      'Bpk. Misbah', 'Bpk. Anwar', 'Bpk. Sastro', 'Bpk. Oki', 'Bpk. Pujo'
+    ];
+
+    const X_INDICES = [4, 9, 16, 25, 36, 47, 58, 68];
+
+    function build70Houses(prefix) {
+      return MALE_NAMES.map((nama, idx) => {
+        const num = idx + 1;
+        const no = X_INDICES.includes(num) ? 'xXX' : `${prefix}-${String(num).padStart(2, '0')}`;
+        return { id: `${prefix}-H${num}`, no, nama };
+      });
+    }
+
+    function buildDateRecords(houses, targetAmount, emptyCount) {
+      const records = {};
+      const count = houses.length;
+      const basePerHouse = 10000;
+      const filledNeeded = Math.min(count, Math.max(1, Math.round(targetAmount / basePerHouse)));
+      let remaining = targetAmount;
+
+      for (let i = 0; i < count; i++) {
+        const h = houses[i];
+        if (i < filledNeeded) {
+          const isLast = i === filledNeeded - 1;
+          const amt = isLast ? Math.max(0, remaining) : Math.min(basePerHouse, remaining);
+          remaining -= amt;
+          records[h.id] = { nominal: amt, locked: true };
+        } else if (i < filledNeeded + emptyCount) {
+          records[h.id] = { nominal: 0, locked: true };
+        }
+      }
+      return records;
+    }
+
+    function createSeedData(groupId) {
+      const prefix = groupId.slice(0, 1).toUpperCase();
+      const houses = build70Houses(prefix);
+
+      if (groupId === 'senin') {
+        return {
+          nextDate: '2026-12-22',
+          recordsByDate: {
+            '2026-12-01': buildDateRecords(houses, 200000, 4),
+            '2026-12-08': buildDateRecords(houses, 300000, 3),
+            '2026-12-15': buildDateRecords(houses, 100000, 5),
+          },
+          houses,
+        };
+      }
+
+      const presets = {
+        selasa: { d1: '2026-12-02', a1: 180000, d2: '2026-12-09', a2: 240000, next: '2026-12-29' },
+        rabu:   { d1: '2026-12-03', a1: 150000, d2: '2026-12-10', a2: 220000, next: '2026-12-30' },
+        kamis:  { d1: '2026-12-04', a1: 260000, d2: '2026-12-11', a2: 290000, next: '2026-12-31' },
+        jumat:  { d1: '2026-12-05', a1: 140000, d2: '2026-12-12', a2: 190000, next: '2027-01-01' },
+        sabtu:  { d1: '2026-12-06', a1: 210000, d2: '2026-12-13', a2: 250000, next: '2027-01-02' },
+        minggu: { d1: '2026-12-07', a1: 170000, d2: '2026-12-14', a2: 230000, next: '2027-01-03' },
+      };
+      const p = presets[groupId];
+      return {
+        nextDate: p.next,
+        recordsByDate: {
+          [p.d1]: buildDateRecords(houses, p.a1, 3),
+          [p.d2]: buildDateRecords(houses, p.a2, 4),
+        },
+        houses,
+      };
+    }
+
+    // Active in-memory session ONLY (wiped completely on logout)
+    let session = {
+      groupId: null,
+      tab: 'rekap', // 'rekap' | 'history' | 'ambil'
+      historyDate: '',
+      historyStatus: 'all', // 'all' | 'ngisi' | 'kosong'
+      ambilDate: '',
+      ambilQuery: '',
+      selectedPreset: 5000,
+      recordHouseId: null,
+      recordIsCorrection: false,
+      houses: [],
+      recordsByDate: {},
+    };
+
+    function formatRp(n) {
+      return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return '-';
+      const [, , d] = iso.split('-');
+      return `Tgl ${parseInt(d, 10)}`;
+    }
+
+    function formatFullDate(iso) {
+      if (!iso) return '-';
+      const [y, m, d] = iso.split('-');
+      const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return `${parseInt(d, 10)} ${bulan[parseInt(m, 10) - 1] || m} ${y}`;
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2100);
+    }
+
+    function clearLoginError() {
+      document.getElementById('loginError').classList.add('hidden');
+    }
+
+    function togglePinVisibility() {
+      const input = document.getElementById('loginPinInput');
+      const btn = document.getElementById('togglePinBtn');
+      const eyeIcon = document.getElementById('eyeIcon');
+      const eyeOffIcon = document.getElementById('eyeOffIcon');
+      const isHidden = input.type === 'password';
+
+      input.type = isHidden ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', String(isHidden));
+      eyeIcon.classList.toggle('hidden', isHidden);
+      eyeOffIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    function persistCurrentGroup() {
+      if (!session.groupId) return;
+      const cfg = GROUPS[session.groupId];
+      localStorage.setItem(cfg.storageKey, JSON.stringify({
+        nextDate: session.ambilDate || cfg.nextDate,
+        recordsByDate: session.recordsByDate,
+        houses: session.houses,
+      }));
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const groupId = document.getElementById('loginGroupSelect').value;
+      const pin = document.getElementById('loginPinInput').value.trim();
+      const cfg = GROUPS[groupId];
+
+      if (!cfg || pin !== cfg.pin) {
+        document.getElementById('loginError').classList.remove('hidden');
+        return;
+      }
+
+      let data = null;
+      try {
+        const raw = localStorage.getItem(cfg.storageKey);
+        if (raw) data = JSON.parse(raw);
+      } catch (_) {
+        data = null;
+      }
+
+      if (!data || !Array.isArray(data.houses) || !data.recordsByDate) {
+        data = createSeedData(groupId);
+        localStorage.setItem(cfg.storageKey, JSON.stringify(data));
+      }
+
+      const dates = Object.keys(data.recordsByDate).sort();
+
+      session = {
+        groupId,
+        tab: 'rekap',
+        historyDate: dates[dates.length - 1] || data.nextDate || cfg.nextDate,
+        historyStatus: 'all',
+        ambilDate: data.nextDate || cfg.nextDate,
+        ambilQuery: '',
+        selectedPreset: 5000,
+        houses: data.houses,
+        recordsByDate: data.recordsByDate,
+      };
+
+      document.getElementById('loginPinInput').value = '';
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      render();
+      showToast(`Masuk ${cfg.label}`);
+    }
+
+    function logoutGroup() {
+      persistCurrentGroup();
+      session = {
+        groupId: null,
+        tab: 'rekap',
+        historyDate: '',
+        historyStatus: 'all',
+        ambilDate: '',
+        ambilQuery: '',
+        selectedPreset: 5000,
+        houses: [],
+        recordsByDate: {},
+      };
+      closeAddHouseSheet();
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('loginPinInput').value = '';
+      document.getElementById('loginPinInput').type = 'password';
+      document.getElementById('togglePinBtn').setAttribute('aria-pressed', 'false');
+      document.getElementById('eyeIcon').classList.remove('hidden');
+      document.getElementById('eyeOffIcon').classList.add('hidden');
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      render();
+      showToast(`Masuk ${cfg.label}`);
+    }
+
+    function logoutGroup() {
+      persistCurrentGroup();
+      session = {
+        groupId: null,
+        tab: 'rekap',
+        historyDate: '',
+        historyStatus: 'all',
+        ambilDate: '',
+        ambilQuery: '',
+        selectedPreset: 5000,
+        houses: [],
+        recordsByDate: {},
+      };
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      const pinInput = document.getElementById('loginPinInput');
+      pinInput.value = '';
+      pinInput.type = 'password';
+      document.getElementById('togglePinBtn').setAttribute('aria-pressed', 'false');
+      document.getElementById('eyeIcon').classList.remove('hidden');
+      document.getElementById('eyeOffIcon').classList.add('hidden');
+      clearLoginError();
+    }
+
+    function switchTab(tab) {
+      session.tab = tab;
+      render();
+    }
+
+    function openHistoryForDate(dateIso) {
+      session.historyDate = dateIso;
+      session.historyStatus = 'all';
+      session.tab = 'history';
+      render();
+    }
+
+    function setHistoryStatus(status) {
+      session.historyStatus = status;
+      render();
+    }
+
+    function setAmbilDate(dateIso) {
+      if (!dateIso) return;
+      session.ambilDate = dateIso;
+      persistCurrentGroup();
+      render();
+    }
+
+    function setAmbilQuery(val) {
+      session.ambilQuery = val.trim().toLowerCase();
+      render();
+    }
+
+    function highlightRecordPreset(amt) {
+      document.querySelectorAll('.rec-preset').forEach(btn => {
+        const isKosong = btn.dataset.amt === '0';
+        const active = Number(btn.dataset.amt) === amt;
+        btn.className = active
+          ? 'rec-preset py-2.5 rounded-xl border-2 border-[#0b4f36] bg-emerald-50 text-xs font-extrabold text-[#0b4f36]'
+          : isKosong
+            ? 'rec-preset py-2.5 rounded-xl border border-red-200 bg-red-50 text-xs font-bold text-[#dc2626]'
+            : 'rec-preset py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700';
+      });
+    }
+
+    function pickRecordPreset(amt) {
+      session.selectedPreset = amt;
+      document.getElementById('recordCustomNominal').value = amt;
+      highlightRecordPreset(amt);
+    }
+
+    function openRecordSheet(houseId, isCorrection = false) {
+      const dateIso = session.ambilDate;
+      if (!dateIso) return;
+      const house = session.houses.find(h => h.id === houseId);
+      if (!house) return;
+      const rec = session.recordsByDate[dateIso]?.[houseId];
+      if (rec?.locked && !isCorrection) return; // Anti-double lock
+
+      session.recordHouseId = houseId;
+      session.recordIsCorrection = Boolean(isCorrection);
+
+      const startAmt = isCorrection && rec ? rec.nominal : 5000;
+      session.selectedPreset = startAmt;
+
+      document.getElementById('recordTitle').textContent = `${house.no || 'xXX'} | ${house.nama}`;
+      const tag = document.getElementById('recordTag');
+      tag.textContent = isCorrection ? 'Koreksi' : 'Catat';
+      tag.className = isCorrection
+        ? 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0'
+        : 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-[#0b4f36] shrink-0';
+
+      document.getElementById('recordCustomNominal').value = startAmt;
+      highlightRecordPreset(startAmt);
+
+      document.getElementById('recordReasonWrap').classList.toggle('hidden', !isCorrection);
+      document.getElementById('recordReasonInput').value = '';
+      document.getElementById('recordReasonError').classList.add('hidden');
+
+      document.getElementById('recordSheet').classList.remove('hidden');
+    }
+
+    function closeRecordSheet(e) {
+      if (!e || e.target.id === 'recordSheet') {
+        document.getElementById('recordSheet').classList.add('hidden');
+        session.recordHouseId = null;
+        session.recordIsCorrection = false;
+      }
+    }
+
+    function confirmRecordSheet() {
+      const dateIso = session.ambilDate;
+      const houseId = session.recordHouseId;
+      if (!dateIso || !houseId) return;
+
+      const house = session.houses.find(h => h.id === houseId);
+      if (!house) return;
+
+      const reason = document.getElementById('recordReasonInput').value.trim();
+      if (session.recordIsCorrection && !reason) {
+        document.getElementById('recordReasonError').classList.remove('hidden');
+        document.getElementById('recordReasonInput').focus();
+        return;
+      }
+
+      const raw = Number(document.getElementById('recordCustomNominal').value);
+      const nominal = Number.isFinite(raw) && raw > 0 ? Math.round(raw) : 0;
+
+      if (!session.recordsByDate[dateIso]) session.recordsByDate[dateIso] = {};
+      session.recordsByDate[dateIso][houseId] = { nominal, locked: true };
+
+      persistCurrentGroup();
+      closeRecordSheet();
+      render();
+      showToast(
+        session.recordIsCorrection
+          ? `Koreksi tersimpan: ${house.no || 'xXX'} | ${house.nama}`
+          : `Terkunci: ${house.no || 'xXX'} | ${house.nama} (${nominal > 0 ? formatRp(nominal) : 'Kosong'})`
+      );
+    }
+
+    function openAddHouseSheet() {
+      document.getElementById('newHouseNo').value = '';
+      document.getElementById('newHouseName').value = '';
+      document.getElementById('addHouseSheet').classList.remove('hidden');
+      setTimeout(() => document.getElementById('newHouseNo').focus(), 40);
+    }
+
+    function closeAddHouseSheet(e) {
+      if (!e || e.target.id === 'addHouseSheet') {
+        document.getElementById('addHouseSheet').classList.add('hidden');
+      }
+    }
+
+    function handleAddHouse(e) {
+      e.preventDefault();
+      const rawNo = document.getElementById('newHouseNo').value.trim();
+      const nama = document.getElementById('newHouseName').value.trim();
+      if (!nama) return;
+
+      const no = rawNo || 'xXX';
+      session.houses.push({
+        id: `${session.groupId}-ADD-${Date.now()}`,
+        no,
+        nama,
+      });
+      persistCurrentGroup();
+      closeAddHouseSheet();
+      render();
+      showToast(`Ditambahkan: ${no} | ${nama}`);
+    }
+
+    function computeDateStats(dateIso) {
+      const recMap = session.recordsByDate[dateIso] || {};
+      let total = 0;
+      let ngisi = 0;
+      let kosong = 0;
+      let lockedCount = 0;
+
+      session.houses.forEach(h => {
+        const rec = recMap[h.id];
+        if (rec && rec.locked) {
+          lockedCount++;
+          if (rec.nominal > 0) {
+            ngisi++;
+            total += rec.nominal;
+          } else {
+            kosong++;
+          }
+        }
+      });
+
+      return { total, ngisi, kosong, lockedCount };
+    }
+
+    function renderRekapTab() {
+      const dates = Object.keys(session.recordsByDate).sort();
+      let grandTotal = 0;
+
+      const rows = dates.map(d => {
+        const st = computeDateStats(d);
+        grandTotal += st.total;
+        return { dateIso: d, ...st };
+      });
+
+      return `
+        <section class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-2xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Rekap Total Terambil</p>
+              <p class="text-2xl font-extrabold text-[#0b4f36] mt-0.5">Total ${formatRp(grandTotal)}</p>
+            </div>
+            <button type="button" onclick="switchTab('ambil')"
+              class="px-3.5 py-2 rounded-xl bg-[#0b4f36] hover:bg-[#062e20] text-white text-xs font-extrabold transition">
+              + Ambil
+            </button>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Rekap Per Tanggal</h2>
+            <span class="text-[11px] text-slate-400">Ketuk tanggal untuk history</span>
+          </div>
+
+          ${rows.length === 0 ? `
+            <div class="p-8 text-center text-xs text-slate-400">Belum ada pengambilan tercatat.</div>
+          ` : `
+            <div class="divide-y divide-slate-100">
+              ${rows.map(r => `
+                <button type="button" onclick="openHistoryForDate('${r.dateIso}')"
+                  class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-emerald-50/50 active:bg-emerald-50 transition">
+                  <div>
+                    <div class="text-sm font-extrabold text-slate-900">${formatShortDate(r.dateIso)}</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">
+                      <span class="text-[#0b4f36] font-semibold">${r.ngisi} ngisi</span>
+                      <span class="mx-1 text-slate-300">•</span>
+                      <span class="text-[#dc2626] font-semibold">${r.kosong} kosong</span>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-sm font-extrabold text-slate-900">${formatRp(r.total)}</div>
+                    <div class="text-[10px] font-bold text-[#0b4f36]">Lihat tabel →</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderHistoryTab() {
+      const dates = Object.keys(session.recordsByDate).sort();
+      const activeDate = dates.includes(session.historyDate) ? session.historyDate : (dates[dates.length - 1] || '');
+      const recMap = session.recordsByDate[activeDate] || {};
+
+      const tableRows = session.houses
+        .filter(h => recMap[h.id] && recMap[h.id].locked)
+        .map(h => {
+          const rec = recMap[h.id];
+          const isNgisi = rec.nominal > 0;
+          return {
+            id: h.id,
+            no: h.no || 'xXX',
+            nama: h.nama,
+            nominal: rec.nominal,
+            status: isNgisi ? 'Ngisi' : 'Kosong',
+            locked: true,
+          };
+        })
+        .filter(r => {
+          if (session.historyStatus === 'ngisi') return r.nominal > 0;
+          if (session.historyStatus === 'kosong') return r.nominal === 0;
+          return true;
+        });
+
+      const stats = computeDateStats(activeDate);
+
+      return `
+        <section class="bg-white rounded-2xl p-3 border border-slate-200/80 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="historyDateSelect" class="text-xs font-bold text-slate-700">Tanggal</label>
+            <select id="historyDateSelect" onchange="openHistoryForDate(this.value)"
+              class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0b4f36]">
+              ${dates.map(d => `<option value="${d}" ${d === activeDate ? 'selected' : ''}>${formatShortDate(d)} (${formatFullDate(d)})</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <div class="inline-flex bg-slate-100 p-0.5 rounded-xl">
+              <button type="button" onclick="setHistoryStatus('all')"
+                class="px-2.5 py-1 rounded-lg text-xs font-bold ${session.historyStatus === 'all' ? 'bg-[#0b4f36] text-white' : 'text-slate-600'}">Semua</button>
+              <button type="button" onclick="setHistoryStatus('ngisi')"
+                class="px-2.5 py-1 rounded-lg text-xs font-bold ${session.historyStatus === 'ngisi' ? 'bg-[#0b4f36] text-white' : 'text-slate-600'}">Ngisi (${stats.ngisi})</button>
+              <button type="button" onclick="setHistoryStatus('kosong')"
+                class="px-2.5 py-1 rounded-lg text-xs font-bold ${session.historyStatus === 'kosong' ? 'bg-[#dc2626] text-white' : 'text-slate-600'}">Kosong (${stats.kosong})</button>
+            </div>
+            <span class="text-xs font-extrabold text-[#0b4f36]">${formatRp(stats.total)}</span>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-600">
+                  <th class="py-2.5 px-3">No Rumah</th>
+                  <th class="py-2.5 px-3">Nama</th>
+                  <th class="py-2.5 px-3 text-right">Nominal</th>
+                  <th class="py-2.5 px-3 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${tableRows.length === 0 ? `
+                  <tr><td colspan="4" class="py-8 text-center text-slate-400">Tidak ada data pada filter ini.</td></tr>
+                ` : tableRows.map(r => `
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-bold text-slate-700 whitespace-nowrap">${r.no}</td>
+                    <td class="py-2.5 px-3 font-semibold text-slate-900 whitespace-nowrap">${r.nama}</td>
+                    <td class="py-2.5 px-3 text-right font-semibold text-slate-900 whitespace-nowrap">${formatRp(r.nominal)}</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                      <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${r.nominal > 0 ? 'bg-emerald-100 text-[#0b4f36]' : 'bg-red-100 text-[#dc2626]'}">
+                        ${r.status}
+                      </span>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAmbilTab() {
+      const dateIso = session.ambilDate || GROUPS[session.groupId].nextDate;
+      const recMap = session.recordsByDate[dateIso] || {};
+      const st = computeDateStats(dateIso);
+
+      const filtered = session.houses.filter(h => {
+        if (!session.ambilQuery) return true;
+        return `${h.no} ${h.nama}`.toLowerCase().includes(session.ambilQuery);
+      });
+
+      return `
+        <section class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-2xs flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <label for="ambilDatePicker" class="text-xs font-extrabold text-slate-800 shrink-0">Tanggal</label>
+            <input id="ambilDatePicker" type="date" value="${dateIso}" onchange="setAmbilDate(this.value)"
+              class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0b4f36]" />
+          </div>
+          <span class="text-[11px] font-bold text-[#0b4f36] bg-emerald-50 border border-emerald-200/70 px-2.5 py-1 rounded-lg shrink-0">${st.lockedCount}/${session.houses.length}</span>
+        </section>
+
+        <input type="search" value="${session.ambilQuery}" oninput="setAmbilQuery(this.value)"
+          placeholder="Cari no rumah (xXX) atau nama..."
+          class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-[#0b4f36]" />
+
+        <div class="space-y-1.5">
+          ${filtered.map(h => {
+            const rec = recMap[h.id];
+            const locked = Boolean(rec && rec.locked);
+            const noDisplay = h.no || 'xXX';
+
+            if (locked) {
+              const label = rec.nominal > 0 ? formatRp(rec.nominal) : 'Kosong';
+              return `
+                <div class="rounded-xl bg-[#fef2f2] border border-red-200/80 border-l-4 border-l-[#dc2626] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0 text-sm font-semibold">
+                    <span class="font-mono text-xs font-bold text-slate-700 shrink-0">${noDisplay}</span>
+                    <span class="text-red-300">|</span>
+                    <span class="text-[#dc2626] font-bold truncate">${h.nama}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-[11px] font-bold text-[#dc2626]">${label}</span>
+                    <button type="button" onclick="openRecordSheet('${h.id}', true)"
+                      class="px-2 py-1 rounded-lg bg-white hover:bg-red-50 text-slate-600 hover:text-[#dc2626] border border-red-200/80 text-[10px] font-bold transition">
+                      Koreksi
+                    </button>
+                  </div>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="rounded-xl bg-white border border-slate-200/80 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0 text-sm font-semibold">
+                  <span class="font-mono text-xs font-bold text-slate-700 shrink-0">${noDisplay}</span>
+                  <span class="text-slate-300">|</span>
+                  <span class="text-slate-900 truncate">${h.nama}</span>
+                </div>
+                <button type="button" onclick="openRecordSheet('${h.id}', false)"
+                  class="px-3.5 py-1.5 rounded-xl bg-[#0b4f36] hover:bg-[#062e20] active:scale-95 text-white text-xs font-bold shrink-0 transition">
+                  Catat
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function render() {
+      if (!session.groupId) return;
+      const cfg = GROUPS[session.groupId];
+      document.getElementById('activeGroupBadge').textContent = cfg.label;
+      document.getElementById('activeScheduleText').textContent = `Sistem Jimpitan Warga • RT 04 Jogja`;
+
+      const navMap = {
+        rekap: document.getElementById('navRekap'),
+        history: document.getElementById('navHistory'),
+        ambil: document.getElementById('navAmbil'),
+      };
+      Object.entries(navMap).forEach(([k, btn]) => {
+        btn.className = k === session.tab
+          ? 'py-2 rounded-xl text-xs font-extrabold transition bg-[#0b4f36] text-white'
+          : 'py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100';
+      });
+
+      const body = document.getElementById('tabContent');
+      if (session.tab === 'rekap') body.innerHTML = renderRekapTab();
+      else if (session.tab === 'history') body.innerHTML = renderHistoryTab();
+      else body.innerHTML = renderAmbilTab();
+    }
+  </script>
+</body>
+</html>
