@@ -139,7 +139,7 @@
           </div>
           <button id="loginSubmitBtn" type="submit"
             class="w-full py-3.5 rounded-xl bg-[#0b4f36] hover:bg-[#062e20] active:scale-[0.99] text-white text-sm font-extrabold shadow-md shadow-[#0b4f36]/20 transition">
-            Group Ronda
+            Masuk
           </button>
           <div class="text-center pt-1">
             <a href="./admin" class="text-[11px] font-semibold text-slate-400 hover:text-[#0b4f36]">Portal Admin →</a>
@@ -361,7 +361,7 @@
         if (pin !== cfg.pin) {
           document.getElementById('loginError').classList.remove('hidden');
           btn.disabled = false;
-          btn.textContent = 'Masuk Jadwal';
+          btn.textContent = 'Masuk';
           return;
         }
         try {
@@ -629,7 +629,7 @@
     function render() {
       if (!session.groupId) return;
       document.getElementById('activeGroupBadge').textContent = GROUPS[session.groupId].label;
-      document.getElementById('syncStatusText').textContent = session.online ? 'Terhubung Google Sheets • RT 04' : 'Mode Offline • RT 04 Jogja';
+      document.getElementById('syncStatusText').textContent = session.online ? 'Terhubung ke Database • RT 04' : 'Mode Offline • RT 04 Jogja';
       ['rekap', 'history', 'ambil'].forEach(k => {
         document.getElementById('nav' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('is-active', k === session.tab);
       });
