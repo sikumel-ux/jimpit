@@ -332,9 +332,12 @@
 
   <script>
     const DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+    const RONDA_SESSION_KEY = 'jimpitan_v2_ronda_session';
+    const RONDA_TAB_KEY = 'jimpitan_v2_ronda_tab';
     const RESIDENTS_KEY = 'jimpitan_v2_residents';
     const GROUPS_KEY = 'jimpitan_v2_groups';
     const TARIF_KEY = 'jimpitan_v2_tarif';
+    const SEEDED_FLAG_KEY = 'jimpitan_v2_seeded_v1';
     const groupRecordsKey = (day) => `jimpitan_v2_records_${day.toLowerCase()}`;
 
     const todayIso = () => new Date().toISOString().slice(0, 10);
@@ -347,17 +350,55 @@
     const fmtRupiah = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
     const escapeHtml = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
+    const savedDay = localStorage.getItem(RONDA_SESSION_KEY) || '';
     const state = {
-      loggedIn: false,
-      day: 'Senin',
-      tab: 'rekap',
-      selectedDate: todayIso(),
+      loggedIn: DAYS.includes(savedDay),
+      day: DAYS.includes(savedDay) ? savedDay : 'Senin',
+      tab: localStorage.getItem(RONDA_TAB_KEY) || 'rekap',
+      selectedDate: '2026-12-28',
       detailDate: null,
       search: '',
       residents: [],
       records: [],
       tarif: 2000
     };
+
+    function buildSampleResidents() {
+      const names = [
+        'Bpk. Adi','Bpk. Agus','Bpk. Ahmad','Bpk. Andi','Bpk. Anton','Bpk. Arif','Bpk. Aryo','Bpk. Bagus','Bpk. Bambang','Bpk. Bayu',
+        'Bpk. Budi','Bpk. Cahyo','Bpk. Candra','Bpk. Dedi','Bpk. Deni','Bpk. Dimas','Bpk. Dodik','Bpk. Dwi','Bpk. Eko','Bpk. Endra',
+        'Bpk. Fajar','Bpk. Farid','Bpk. Ferry','Bpk. Galih','Bpk. Gilang','Bpk. Gunawan','Bpk. Hadi','Bpk. Hari','Bpk. Haris','Bpk. Hendra',
+        'Bpk. Heri','Bpk. Hidayat','Bpk. Ibnu','Bpk. Imam','Bpk. Indra','Bpk. Irfan','Bpk. Joko','Bpk. Joni','Bpk. Kamal','Bpk. Krisna',
+        'Bpk. Kurnia','Bpk. Lukman','Bpk. Maman','Bpk. Marwan','Bpk. Maulana','Bpk. Mukhlis','Bpk. Mulyono','Bpk. Nanda','Bpk. Nugroho','Bpk. Nur',
+        'Bpk. Oki','Bpk. Oscar','Bpk. Pandu','Bpk. Pratama','Bpk. Putra','Bpk. Rahmat','Bpk. Rian','Bpk. Ridwan','Bpk. Riky','Bpk. Rizal',
+        'Bpk. Roni','Bpk. Rudi','Bpk. Ryan','Bpk. Satria','Bpk. Sigit','Bpk. Slamet','Bpk. Sugeng','Bpk. Taufik','Bpk. Wahyu','Bpk. Yudha'
+      ];
+      return names.map((name, i) => ({
+        id: 'w-' + String(i + 1).padStart(2, '0'),
+        house: i < 62 ? String(i + 1) : 'x' + String(i - 61).padStart(2, '0'),
+        name,
+        status: (i === 67 || i === 68 || i === 69) ? 'bulanan' : 'aktif'
+      }));
+    }
+
+    function buildSampleRecordsForDay(day, residents) {
+      const dIdx = DAYS.indexOf(day);
+      const dates = ['2026-11-30', '2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28'];
+      const list = [];
+      residents.forEach((r, rIdx) => {
+        if (r.status !== 'aktif' || rIdx % 7 !== dIdx) return;
+        dates.forEach((date, tIdx) => {
+          let status = 'ambil';
+          if (r.id === 'w-03' && tIdx < 4) status = 'kosong';
+          if (r.id === 'w-11' && tIdx < 5) status = 'kosong';
+          if (r.id === 'w-22' && tIdx < 4) status = 'kosong';
+          if (r.id === 'w-01' && tIdx === 1) status = 'kosong';
+          if (r.id === 'w-18' && (tIdx === 0 || tIdx === 3)) status = 'kosong';
+          list.push({ id: `${day}-${r.id}-${date}`, residentId: r.id, date, status, amount: status === 'ambil' ? 2000 : 0 });
+        });
+      });
+      return list;
+    }
 
     function getGroups() {
       let groups = {};
@@ -369,7 +410,33 @@
       return groups;
     }
 
+    function ensureSeededSample() {
+      if (!localStorage.getItem(TARIF_KEY)) localStorage.setItem(TARIF_KEY, '2000');
+      getGroups();
+
+      let allResidents = [];
+      try { allResidents = JSON.parse(localStorage.getItem(RESIDENTS_KEY) || '[]'); } catch {}
+      if (!Array.isArray(allResidents) || allResidents.length === 0) {
+        allResidents = buildSampleResidents();
+        localStorage.setItem(RESIDENTS_KEY, JSON.stringify(allResidents));
+      }
+
+      const alreadySeeded = localStorage.getItem(SEEDED_FLAG_KEY) === '1';
+      if (!alreadySeeded) {
+        DAYS.forEach((day) => {
+          const key = groupRecordsKey(day);
+          let existing = null;
+          try { existing = JSON.parse(localStorage.getItem(key) || 'null'); } catch {}
+          if (!Array.isArray(existing) || existing.length === 0) {
+            localStorage.setItem(key, JSON.stringify(buildSampleRecordsForDay(day, allResidents)));
+          }
+        });
+        localStorage.setItem(SEEDED_FLAG_KEY, '1');
+      }
+    }
+
     function loadGroupData() {
+      ensureSeededSample();
       state.tarif = Number(localStorage.getItem(TARIF_KEY) || 2000);
       let residents = [];
       try { residents = JSON.parse(localStorage.getItem(RESIDENTS_KEY) || '[]'); } catch {}
@@ -497,7 +564,11 @@
         </div>
       `;
 
-      document.getElementById('btnGoAmbil').addEventListener('click', () => { state.tab = 'ambil'; render(); });
+      document.getElementById('btnGoAmbil').addEventListener('click', () => {
+        state.tab = 'ambil';
+        localStorage.setItem(RONDA_TAB_KEY, 'ambil');
+        render();
+      });
       container.querySelectorAll('.date-row').forEach(row => {
         row.addEventListener('click', () => { state.detailDate = row.dataset.date; renderRekap(container); });
       });
@@ -561,21 +632,28 @@
       document.getElementById('authError').textContent = '';
       state.day = day;
       state.loggedIn = true;
+      localStorage.setItem(RONDA_SESSION_KEY, day);
       state.detailDate = null;
       document.getElementById('pinInput').value = '';
       loadGroupData();
       render();
     });
     document.getElementById('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btnLogin').click(); });
-    document.getElementById('btnLogout').addEventListener('click', () => { state.loggedIn = false; render(); });
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      state.loggedIn = false;
+      localStorage.removeItem(RONDA_SESSION_KEY);
+      render();
+    });
     document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => {
       state.tab = btn.dataset.tab;
+      localStorage.setItem(RONDA_TAB_KEY, state.tab);
       state.detailDate = null;
       loadGroupData();
       render();
     }));
 
-    getGroups();
+    ensureSeededSample();
+    if (state.loggedIn) loadGroupData();
     render();
   </script>
 </body>
