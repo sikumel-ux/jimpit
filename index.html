@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SEJIWA — Group Ronda RT 04 Jogja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f4f6f5;
@@ -29,12 +32,12 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input, select { font: inherit; color: var(--text); }
+    button, input, select { font-family: inherit; color: var(--text); }
     button {
       cursor: pointer;
       border: 1px solid var(--border);
@@ -47,6 +50,7 @@
     }
     button.primary { background: var(--emerald); border-color: var(--emerald); color: #fff; }
     button.primary:hover { background: var(--emerald-dark); }
+    button.ghost { background: transparent; }
     button.pill-sm { border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; }
 
     input, select {
@@ -214,7 +218,7 @@
     th { background: var(--surface-soft); color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
     tr:last-child td { border-bottom: none; }
 
-    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     .badge.ok { background: var(--emerald-soft); color: var(--emerald); }
     .badge.danger { background: var(--danger-soft); color: var(--danger); }
 
@@ -236,6 +240,31 @@
     @media (min-width: 768px) { .bottom-nav { padding: 10px 24px calc(10px + env(safe-area-inset-bottom)); } }
     .nav-btn { border: none; background: transparent; color: var(--muted); border-radius: 999px; padding: 10px 8px; font-size: 0.88rem; font-weight: 700; }
     .nav-btn.active { background: var(--emerald); color: #fff; }
+
+    /* Modal Pop-up Ambil Jimpitan */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 28, 21, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+    .modal h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .preset-btn { padding: 6px 10px; font-size: 0.78rem; border-radius: 999px; background: var(--surface-soft); }
 
     .muted { color: var(--muted); }
     .num { font-variant-numeric: tabular-nums; }
@@ -330,6 +359,28 @@
     </nav>
   </div>
 
+  <!-- MODAL POP-UP AMBIL JIMMITAN -->
+  <div class="modal-backdrop" id="ambilModal">
+    <div class="modal">
+      <h3>Ambil Jimpitan</h3>
+      <p class="muted" id="ambilModalSub" style="margin:0 0 12px; font-size:0.84rem;"></p>
+      <div class="field" style="margin-bottom:8px;">
+        <label class="field-label" for="ambilNominalInput">Nominal (Rp)</label>
+        <input id="ambilNominalInput" type="number" min="0" step="500" />
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-preset="2000">Rp 2.000</button>
+          <button type="button" class="preset-btn" data-preset="3000">Rp 3.000</button>
+          <button type="button" class="preset-btn" data-preset="5000">Rp 5.000</button>
+          <button type="button" class="preset-btn" data-preset="10000">Rp 10.000</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="ghost" id="btnCancelAmbil">Batal</button>
+        <button type="button" class="primary" id="btnConfirmAmbil">Simpan Nominal</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
     const RONDA_SESSION_KEY = 'jimpitan_v2_ronda_session';
@@ -360,7 +411,8 @@
       search: '',
       residents: [],
       records: [],
-      tarif: 2000
+      tarif: 2000,
+      pendingResidentId: null
     };
 
     function buildSampleResidents() {
@@ -451,21 +503,43 @@
       localStorage.setItem(groupRecordsKey(state.day), JSON.stringify(state.records));
     }
 
-    function setRecord(residentId, status) {
+    function openAmbilModal(residentId) {
+      const res = state.residents.find(r => r.id === residentId);
+      if (!res) return;
+      const existing = state.records.find(r => r.residentId === residentId && r.date === state.selectedDate);
+      const defaultNominal = existing && existing.status === 'ambil' ? Number(existing.amount || state.tarif) : state.tarif;
+
+      state.pendingResidentId = residentId;
+      document.getElementById('ambilModalSub').textContent = `No. ${res.house} • ${res.name} (${fmtDayMonth(state.selectedDate)})`;
+      document.getElementById('ambilNominalInput').value = String(defaultNominal);
+      document.getElementById('ambilModal').classList.add('open');
+      document.getElementById('ambilNominalInput').focus();
+    }
+
+    function confirmAmbilModal() {
+      const residentId = state.pendingResidentId;
+      if (!residentId) return;
+      const amount = Math.max(0, Number(document.getElementById('ambilNominalInput').value || state.tarif || 0));
       const date = state.selectedDate;
       const idx = state.records.findIndex(r => r.residentId === residentId && r.date === date);
-      const entry = {
-        id: `${state.day}-${residentId}-${date}`,
-        residentId,
-        date,
-        status,
-        amount: status === 'ambil' ? state.tarif : 0
-      };
-      if (idx >= 0) {
-        if (state.records[idx].status === status) state.records.splice(idx, 1);
-        else state.records[idx] = entry;
+      const entry = { id: `${state.day}-${residentId}-${date}`, residentId, date, status: 'ambil', amount };
+      if (idx >= 0) state.records[idx] = entry;
+      else state.records.push(entry);
+      saveRecords();
+      state.pendingResidentId = null;
+      document.getElementById('ambilModal').classList.remove('open');
+      renderAmbil(document.getElementById('tabContent'));
+    }
+
+    function setKosong(residentId) {
+      const date = state.selectedDate;
+      const idx = state.records.findIndex(r => r.residentId === residentId && r.date === date);
+      if (idx >= 0 && state.records[idx].status === 'kosong') {
+        state.records.splice(idx, 1);
       } else {
-        state.records.push(entry);
+        const entry = { id: `${state.day}-${residentId}-${date}`, residentId, date, status: 'kosong', amount: 0 };
+        if (idx >= 0) state.records[idx] = entry;
+        else state.records.push(entry);
       }
       saveRecords();
       renderAmbil(document.getElementById('tabContent'));
@@ -517,15 +591,19 @@
             </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th style="width:80px;">No</th><th>Nama</th><th style="width:110px;">Status</th></tr></thead>
+                <thead><tr><th style="width:80px;">No</th><th>Nama</th><th style="width:140px;">Nominal / Status</th></tr></thead>
                 <tbody>
-                  ${d.items.map(it => `
-                    <tr>
-                      <td class="num"><strong>${escapeHtml(it.resident.house)}</strong></td>
-                      <td>${escapeHtml(it.resident.name)}</td>
-                      <td><span class="badge ${it.status === 'ambil' ? 'ok' : 'danger'}">${it.status === 'ambil' ? 'Terambil' : 'Kosong'}</span></td>
-                    </tr>
-                  `).join('')}
+                  ${d.items.map(it => {
+                    const isAmbil = it.status === 'ambil';
+                    const nominal = Number(it.amount || state.tarif || 0);
+                    return `
+                      <tr>
+                        <td class="num"><strong>${escapeHtml(it.resident.house)}</strong></td>
+                        <td>${escapeHtml(it.resident.name)}</td>
+                        <td><span class="badge ${isAmbil ? 'ok' : 'danger'}">${isAmbil ? fmtRupiah(nominal) : 'Kosong'}</span></td>
+                      </tr>
+                    `;
+                  }).join('')}
                 </tbody>
               </table>
             </div>
@@ -577,7 +655,7 @@
     function renderAmbil(container) {
       const q = state.search.trim().toLowerCase();
       const filtered = state.residents.filter(r => !q || r.name.toLowerCase().includes(q) || String(r.house).toLowerCase().includes(q));
-      const recMap = new Map(state.records.filter(r => r.date === state.selectedDate).map(r => [r.residentId, r.status]));
+      const recMap = new Map(state.records.filter(r => r.date === state.selectedDate).map(r => [r.residentId, r]));
 
       container.innerHTML = `
         <div class="card">
@@ -593,12 +671,14 @@
           </div>
 
           ${filtered.length ? filtered.map(r => {
-            const st = recMap.get(r.id) || '';
+            const rec = recMap.get(r.id);
+            const st = rec ? rec.status : '';
             return `
               <div class="res-item">
                 <div class="res-info">
                   <span class="res-no">${escapeHtml(r.house)}</span>
                   <span class="res-name">${escapeHtml(r.name)}</span>
+                  ${st === 'ambil' ? `<span class="badge ok" style="margin-left:6px;">${fmtRupiah(rec.amount || state.tarif)}</span>` : ''}
                 </div>
                 <div class="toggle-pair">
                   <button type="button" class="t-btn ${st === 'ambil' ? 'active-ambil' : ''}" data-act="ambil" data-res="${r.id}">Ambil</button>
@@ -612,7 +692,8 @@
 
       document.getElementById('ambilDate').addEventListener('change', e => { state.selectedDate = e.target.value || todayIso(); renderAmbil(container); });
       document.getElementById('ambilSearch').addEventListener('input', e => { state.search = e.target.value; renderAmbil(container); });
-      container.querySelectorAll('[data-act]').forEach(btn => btn.addEventListener('click', () => setRecord(btn.dataset.res, btn.dataset.act)));
+      container.querySelectorAll('[data-act="ambil"]').forEach(btn => btn.addEventListener('click', () => openAmbilModal(btn.dataset.res)));
+      container.querySelectorAll('[data-act="kosong"]').forEach(btn => btn.addEventListener('click', () => setKosong(btn.dataset.res)));
     }
 
     document.getElementById('btnTogglePin').addEventListener('click', () => {
@@ -651,6 +732,17 @@
       loadGroupData();
       render();
     }));
+
+    document.getElementById('btnCancelAmbil').addEventListener('click', () => {
+      state.pendingResidentId = null;
+      document.getElementById('ambilModal').classList.remove('open');
+    });
+    document.getElementById('btnConfirmAmbil').addEventListener('click', confirmAmbilModal);
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('ambilNominalInput').value = btn.dataset.preset;
+      });
+    });
 
     ensureSeededSample();
     if (state.loggedIn) loadGroupData();
