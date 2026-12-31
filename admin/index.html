@@ -50,22 +50,10 @@
       transition: all 0.15s ease;
     }
     button:hover { background: var(--surface-soft); }
-    button.primary {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #fff;
-    }
+    button.primary { background: var(--emerald); border-color: var(--emerald); color: #fff; }
     button.primary:hover { background: var(--emerald-dark); }
-    button.danger {
-      background: var(--danger);
-      border-color: var(--danger);
-      color: #fff;
-    }
-    button.ghost {
-      background: transparent;
-      border-color: var(--border);
-      color: var(--text);
-    }
+    button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    button.ghost { background: transparent; border-color: var(--border); color: var(--text); }
 
     input, select {
       width: 100%;
@@ -81,7 +69,6 @@
       box-shadow: 0 0 0 3px rgba(15, 76, 54, 0.1);
     }
 
-    /* Kawung Hero Pattern */
     .kawung-bg {
       position: relative;
       overflow: hidden;
@@ -98,7 +85,6 @@
     }
     .kawung-content { position: relative; z-index: 1; }
 
-    /* Login View (Headerless Card) */
     .login-screen {
       min-height: 100vh;
       display: flex;
@@ -117,12 +103,7 @@
       border: 1px solid var(--border);
     }
     .login-hero { padding: 24px 22px 26px; }
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
     .pill-gold {
       display: inline-block;
       padding: 4px 11px;
@@ -145,13 +126,7 @@
       z-index: 2;
       padding: 22px;
     }
-    .field-label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #2f3e37;
-      margin-bottom: 6px;
-    }
+    .field-label { display: block; font-size: 0.82rem; font-weight: 600; color: #2f3e37; margin-bottom: 6px; }
     .pin-wrap { position: relative; margin-bottom: 8px; }
     .pin-wrap input { padding-right: 68px; letter-spacing: 0.22em; }
     .pin-toggle {
@@ -166,32 +141,12 @@
       padding: 6px 8px;
     }
     .err-text { color: var(--danger); font-size: 0.82rem; min-height: 18px; margin-bottom: 8px; }
-    .login-footer {
-      margin-top: 22px;
-      font-size: 0.76rem;
-      color: var(--muted);
-      text-align: center;
-    }
+    .login-footer { margin-top: 22px; font-size: 0.76rem; color: var(--muted); text-align: center; }
 
-    /* Authenticated Full-Width Layout */
-    #adminApp {
-      min-height: 100vh;
-      width: 100%;
-      padding-bottom: 84px;
-    }
-    .app-header {
-      width: 100%;
-      padding: 16px 16px;
-    }
-    @media (min-width: 768px) {
-      .app-header { padding: 18px 24px; }
-    }
-    .app-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    #adminApp { min-height: 100vh; width: 100%; padding-bottom: 84px; }
+    .app-header { width: 100%; padding: 16px; }
+    @media (min-width: 768px) { .app-header { padding: 18px 24px; } }
+    .app-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .brand-name { font-size: 1.15rem; font-weight: 800; margin: 0; }
     .brand-sub { font-size: 0.78rem; color: rgba(255, 255, 255, 0.82); margin: 2px 0 0; }
@@ -205,14 +160,8 @@
     }
     .btn-logout:hover { background: rgba(255, 255, 255, 0.24); }
 
-    .app-main {
-      width: 100%;
-      max-width: none;
-      padding: 16px 14px 20px;
-    }
-    @media (min-width: 768px) {
-      .app-main { padding: 20px 24px 24px; }
-    }
+    .app-main { width: 100%; max-width: none; padding: 16px 14px 20px; }
+    @media (min-width: 768px) { .app-main { padding: 20px 24px 24px; } }
 
     .card {
       background: var(--surface);
@@ -235,57 +184,18 @@
       padding: 14px 16px;
       box-shadow: var(--shadow);
     }
-    .kpi-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-    .kpi-val {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--emerald);
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
-    }
+    .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--emerald); margin-top: 4px; font-variant-numeric: tabular-nums; }
     .kpi-val.danger { color: var(--danger); }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .toolbar-left {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      flex: 1;
-      min-width: 240px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .toolbar-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; min-width: 240px; }
     .toolbar-left input { max-width: 280px; }
     .toolbar-left select { width: auto; min-width: 150px; }
 
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.89rem;
-    }
-    th, td {
-      padding: 11px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
     th {
       background: var(--surface-soft);
       color: var(--muted);
@@ -298,13 +208,7 @@
     tr:last-child td { border-bottom: none; }
     tr.row-heavy td { background: var(--danger-soft); }
 
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
     .badge.ok { background: var(--emerald-soft); color: var(--emerald); }
     .badge.bulanan { background: var(--brass-soft); color: #8c6c13; border: 1px solid #efe0ae; }
     .badge.warn { background: var(--warn-soft); color: var(--warn); }
@@ -313,7 +217,6 @@
     .num { font-variant-numeric: tabular-nums; }
     .muted { color: var(--muted); }
 
-    /* Fixed Full-Width Bottom App Nav */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -329,9 +232,7 @@
       z-index: 40;
       box-shadow: 0 -4px 16px rgba(15, 76, 54, 0.06);
     }
-    @media (min-width: 768px) {
-      .bottom-nav { padding: 10px 24px calc(10px + env(safe-area-inset-bottom)); }
-    }
+    @media (min-width: 768px) { .bottom-nav { padding: 10px 24px calc(10px + env(safe-area-inset-bottom)); } }
     .nav-btn {
       border: none;
       background: transparent;
@@ -340,17 +241,9 @@
       padding: 10px 8px;
       font-size: 0.86rem;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
-    .nav-btn.active {
-      background: var(--emerald);
-      color: #fff;
-    }
+    .nav-btn.active { background: var(--emerald); color: #fff; }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -394,7 +287,6 @@
 </head>
 <body>
 
-  <!-- LOGIN (Headerless Card) -->
   <section class="login-screen" id="authView">
     <div class="login-card">
       <div class="kawung-bg login-hero">
@@ -434,7 +326,6 @@
     <div class="login-footer">2027 © Sekawan | Powered by Caffeine</div>
   </section>
 
-  <!-- APP PORTAL -->
   <div id="adminApp" style="display:none;">
     <header class="kawung-bg app-header">
       <svg class="kawung-svg" viewBox="0 0 800 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -471,7 +362,6 @@
     </nav>
   </div>
 
-  <!-- MODAL TAMBAH / EDIT WARGA -->
   <div class="modal-backdrop" id="residentModal">
     <div class="modal">
       <h3 id="residentModalTitle">Tambah Warga</h3>
@@ -486,8 +376,8 @@
       <div class="field">
         <label class="field-label" for="resStatus">Status Jimpitan</label>
         <select id="resStatus">
-          <option value="aktif">Aktif (Harian)</option>
-          <option value="bulanan">Bulanan (Luar Kota)</option>
+          <option value="aktif">Aktif</option>
+          <option value="bulanan">Bulanan</option>
         </select>
       </div>
       <div class="err-text" id="residentError"></div>
@@ -498,7 +388,6 @@
     </div>
   </div>
 
-  <!-- MODAL RESET SIKLUS 2 LANGKAH -->
   <div class="modal-backdrop" id="resetModal">
     <div class="modal">
       <h3>Reset Siklus Semua Grup</h3>
@@ -557,6 +446,8 @@
       return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short' }).format(d);
     };
     const fmtRupiah = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    const escapeHtml = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    const escapeAttr = (s) => escapeHtml(s).replaceAll("'", '&#39;');
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -565,11 +456,6 @@
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
     }
-
-    function escapeHtml(s) {
-      return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-    }
-    function escapeAttr(s) { return escapeHtml(s).replaceAll("'", '&#39;'); }
 
     function loadData() {
       if (!localStorage.getItem(ADMIN_PIN_KEY)) localStorage.setItem(ADMIN_PIN_KEY, '9904');
@@ -601,11 +487,7 @@
           status: (i === 67 || i === 68 || i === 69) ? 'bulanan' : 'aktif'
         }));
       } else {
-        // Migrasi status lama selain 'aktif' menjadi 'bulanan'
-        residents = residents.map(r => ({
-          ...r,
-          status: r.status === 'aktif' ? 'aktif' : 'bulanan'
-        }));
+        residents = residents.map(r => ({ ...r, status: r.status === 'aktif' ? 'aktif' : 'bulanan' }));
       }
       localStorage.setItem(RESIDENTS_KEY, JSON.stringify(residents));
 
@@ -690,10 +572,7 @@
       document.getElementById('adminApp').style.display = state.loggedIn ? 'block' : 'none';
       if (!state.loggedIn) return;
 
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === state.tab);
-      });
-
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === state.tab));
       const container = document.getElementById('tabContent');
       if (state.tab === 'warga') renderWarga(container);
       else if (state.tab === 'grup') renderGrup(container);
@@ -713,8 +592,8 @@
       container.innerHTML = `
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">Total Warga</div><div class="kpi-val">${state.residents.length}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Aktif (Harian)</div><div class="kpi-val">${aktifCount}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Bulanan (Luar Kota)</div><div class="kpi-val" style="color:#8c6c13;">${bulananCount}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Aktif</div><div class="kpi-val">${aktifCount}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Bulanan</div><div class="kpi-val" style="color:#8c6c13;">${bulananCount}</div></div>
         </div>
         <div class="card">
           <div class="toolbar">
@@ -745,7 +624,6 @@
           </div>
         </div>
       `;
-
       document.getElementById('searchWargaInput').addEventListener('input', e => { state.searchWarga = e.target.value; renderWarga(container); });
       document.getElementById('filterStatusWargaSelect').addEventListener('change', e => { state.filterStatusWarga = e.target.value; renderWarga(container); });
       document.getElementById('btnAddResident').addEventListener('click', () => openResidentModal(null));
@@ -758,7 +636,7 @@
           <div class="toolbar">
             <div>
               <strong>PIN 7 Group Ronda</strong>
-              <div class="muted" style="font-size:0.82rem;">Dipakai petugas untuk login di <code>sejiwa-ronda.html</code>.</div>
+              <div class="muted" style="font-size:0.82rem;">Dipakai petugas untuk login di halaman Group Ronda.</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
               <span class="muted" style="font-size:0.82rem;">Tarif:</span>
@@ -789,7 +667,6 @@
           </div>
         </div>
       `;
-
       document.getElementById('btnSaveTarif').addEventListener('click', () => {
         state.tarif = Math.max(0, Number(document.getElementById('tarifInput').value || 0));
         localStorage.setItem(TARIF_KEY, String(state.tarif));
@@ -822,7 +699,7 @@
           <div class="toolbar">
             <div>
               <strong>Rekap per Group Ronda</strong>
-              <div class="muted" style="font-size:0.82rem;">Hanya menghitung warga berstatus Aktif (Harian).</div>
+              <div class="muted" style="font-size:0.82rem;">Hanya menghitung warga berstatus Aktif.</div>
             </div>
             <button type="button" class="danger" id="btnOpenReset">Reset Siklus</button>
           </div>
@@ -944,7 +821,6 @@
       render();
     }
 
-    // Events
     document.getElementById('btnTogglePin').addEventListener('click', () => {
       const inp = document.getElementById('adminPinInput');
       const isPass = inp.type === 'password';
