@@ -45,17 +45,9 @@
       font-weight: 600;
       transition: all 0.15s ease;
     }
-    button.primary {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #fff;
-    }
+    button.primary { background: var(--emerald); border-color: var(--emerald); color: #fff; }
     button.primary:hover { background: var(--emerald-dark); }
-    button.pill-sm {
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
-    }
+    button.pill-sm { border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; }
 
     input, select {
       width: 100%;
@@ -87,7 +79,6 @@
     }
     .kawung-content { position: relative; z-index: 1; }
 
-    /* Login Card */
     .login-screen {
       min-height: 100vh;
       display: flex;
@@ -106,12 +97,7 @@
       border: 1px solid var(--border);
     }
     .login-hero { padding: 24px 22px 26px; }
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
     .pill-gold {
       display: inline-block;
       padding: 4px 11px;
@@ -135,13 +121,7 @@
       padding: 22px;
     }
     .field { margin-bottom: 14px; }
-    .field-label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #2f3e37;
-      margin-bottom: 6px;
-    }
+    .field-label { display: block; font-size: 0.82rem; font-weight: 600; color: #2f3e37; margin-bottom: 6px; }
     .pin-wrap { position: relative; }
     .pin-wrap input { padding-right: 68px; letter-spacing: 0.22em; }
     .pin-toggle {
@@ -158,13 +138,8 @@
     .err-text { color: var(--danger); font-size: 0.82rem; min-height: 18px; margin-bottom: 8px; }
     .login-footer { margin-top: 22px; font-size: 0.76rem; color: var(--muted); text-align: center; }
 
-    /* Full-Width App */
-    #rondaApp {
-      min-height: 100vh;
-      width: 100%;
-      padding-bottom: 84px;
-    }
-    .app-header { padding: 16px; }
+    #rondaApp { min-height: 100vh; width: 100%; padding-bottom: 84px; }
+    .app-header { width: 100%; padding: 16px; }
     @media (min-width: 768px) { .app-header { padding: 18px 24px; } }
     .app-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -178,8 +153,9 @@
       padding: 7px 14px;
       font-size: 0.82rem;
     }
+    .btn-logout:hover { background: rgba(255, 255, 255, 0.24); }
 
-    .app-main { width: 100%; padding: 16px 14px 20px; }
+    .app-main { width: 100%; max-width: none; padding: 16px 14px 20px; }
     @media (min-width: 768px) { .app-main { padding: 20px 24px 24px; } }
 
     .card {
@@ -190,35 +166,11 @@
       margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
-    .summary-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .summary-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-    .summary-val {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--emerald);
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
+    .summary-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .summary-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .summary-val { font-size: 1.5rem; font-weight: 800; color: var(--emerald); margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
     .section-head strong { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); }
     .section-head span { font-size: 0.78rem; color: var(--muted); }
 
@@ -239,7 +191,6 @@
     .date-rp { font-weight: 800; font-size: 0.98rem; font-variant-numeric: tabular-nums; }
     .date-link { font-size: 0.76rem; color: var(--muted); }
 
-    /* List Ambil */
     .res-item {
       display: flex;
       align-items: center;
@@ -253,24 +204,9 @@
     .res-no { font-weight: 800; color: var(--emerald); margin-right: 6px; font-variant-numeric: tabular-nums; }
     .res-name { font-weight: 600; font-size: 0.93rem; }
     .toggle-pair { display: flex; gap: 6px; flex-shrink: 0; }
-    .t-btn {
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--muted);
-    }
-    .t-btn.active-ambil {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #fff;
-    }
-    .t-btn.active-kosong {
-      background: var(--danger);
-      border-color: var(--danger);
-      color: #fff;
-    }
+    .t-btn { padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; border: 1px solid var(--border); background: var(--surface-soft); color: var(--muted); }
+    .t-btn.active-ambil { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .t-btn.active-kosong { background: var(--danger); border-color: var(--danger); color: #fff; }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
@@ -298,15 +234,7 @@
       box-shadow: 0 -4px 16px rgba(15, 76, 54, 0.06);
     }
     @media (min-width: 768px) { .bottom-nav { padding: 10px 24px calc(10px + env(safe-area-inset-bottom)); } }
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 10px 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
+    .nav-btn { border: none; background: transparent; color: var(--muted); border-radius: 999px; padding: 10px 8px; font-size: 0.88rem; font-weight: 700; }
     .nav-btn.active { background: var(--emerald); color: #fff; }
 
     .muted { color: var(--muted); }
@@ -315,7 +243,6 @@
 </head>
 <body>
 
-  <!-- LOGIN GROUP RONDA -->
   <section class="login-screen" id="authView">
     <div class="login-card">
       <div class="kawung-bg login-hero">
@@ -369,7 +296,6 @@
     <div class="login-footer">2027 © Sekawan | Powered by Caffeine</div>
   </section>
 
-  <!-- APP GROUP RONDA -->
   <div id="rondaApp" style="display:none;">
     <header class="kawung-bg app-header">
       <svg class="kawung-svg" viewBox="0 0 800 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -469,7 +395,7 @@
         amount: status === 'ambil' ? state.tarif : 0
       };
       if (idx >= 0) {
-        if (state.records[idx].status === status) state.records.splice(idx, 1); // ketuk ulang untuk batal
+        if (state.records[idx].status === status) state.records.splice(idx, 1);
         else state.records[idx] = entry;
       } else {
         state.records.push(entry);
@@ -484,9 +410,7 @@
       if (!state.loggedIn) return;
 
       document.getElementById('groupBadge').textContent = `Group ${state.day}`;
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === state.tab);
-      });
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === state.tab));
 
       const container = document.getElementById('tabContent');
       if (state.tab === 'rekap') renderRekap(container);
@@ -615,20 +539,11 @@
         </div>
       `;
 
-      document.getElementById('ambilDate').addEventListener('change', e => {
-        state.selectedDate = e.target.value || todayIso();
-        renderAmbil(container);
-      });
-      document.getElementById('ambilSearch').addEventListener('input', e => {
-        state.search = e.target.value;
-        renderAmbil(container);
-      });
-      container.querySelectorAll('[data-act]').forEach(btn => {
-        btn.addEventListener('click', () => setRecord(btn.dataset.res, btn.dataset.act));
-      });
+      document.getElementById('ambilDate').addEventListener('change', e => { state.selectedDate = e.target.value || todayIso(); renderAmbil(container); });
+      document.getElementById('ambilSearch').addEventListener('input', e => { state.search = e.target.value; renderAmbil(container); });
+      container.querySelectorAll('[data-act]').forEach(btn => btn.addEventListener('click', () => setRecord(btn.dataset.res, btn.dataset.act)));
     }
 
-    // Events
     document.getElementById('btnTogglePin').addEventListener('click', () => {
       const inp = document.getElementById('pinInput');
       const isPass = inp.type === 'password';
